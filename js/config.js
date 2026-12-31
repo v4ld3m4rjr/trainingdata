@@ -161,6 +161,23 @@ const SCALE_LEGENDS = {
             10: 'Perfeito — Restauração física e mental máxima'
         }
     },
+    sensacao: {
+        title: 'Sensação ao Acordar (0 a 10)',
+        min: 0, max: 10,
+        descriptions: {
+            0: 'Exausto — Incapaz de iniciar o dia',
+            1: 'Muito cansado — Peso corporal extremo',
+            2: 'Cansado — Sonolência intensa ao despertar',
+            3: 'Pouco disposto — Sensação de sono incompleto',
+            4: 'Abaixo da média — Leve letargia matinal',
+            5: 'Neutro — Estado regular ao acordar',
+            6: 'Razoável — Disposição moderada',
+            7: 'Bom — Disposição positiva ao acordar',
+            8: 'Muito bom — Alerta e bem-disposto',
+            9: 'Excelente — Energia elevada logo cedo',
+            10: 'Revitalizado — Energia e clareza mental máximas'
+        }
+    },
     fadiga: {
         title: 'Fadiga Geral (0 a 10)',
         min: 0, max: 10,

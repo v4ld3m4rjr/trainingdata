@@ -450,7 +450,7 @@ function handleEntryDateChange() {
         
         // Populate inputs from existing entry
         setInputValue('entrySonoQ', existing.sonoQ ?? 7, 'vEntrySonoQ', 'sonoQ');
-        setInputValue('entrySensacao', existing.sensacao ?? existing.sonoQ ?? 7, 'vEntrySensacao');
+        setInputValue('entrySensacao', existing.sensacao ?? existing.sonoQ ?? 7, 'vEntrySensacao', 'sensacao');
         setInputValue('entrySonoWatch', existing.sonoWatch ?? 80);
         setInputValue('entrySonoH', existing.sonoH ?? 7.5);
         setInputValue('entryHrv', existing.hrv ?? 75);
@@ -461,7 +461,7 @@ function handleEntryDateChange() {
         setInputValue('entryDorManha', existing.dorManha ?? 0);
         setInputValue('entryDorMeio', existing.dorMeio ?? 0);
         setInputValue('entryDorNoite', existing.dorNoite ?? 0);
-        setInputValue('entryDorGeral', existing.dor ?? 0, 'vEntryDor');
+        setInputValue('entryDorGeral', existing.dor ?? 0, 'vEntryDor', 'dor');
         
         const dorLocalEl = document.getElementById('entryDorLocal');
         if (dorLocalEl && existing.dorLocal) dorLocalEl.value = existing.dorLocal;
@@ -469,7 +469,7 @@ function handleEntryDateChange() {
         const wkTypeEl = document.getElementById('entryWkType');
         if (wkTypeEl && existing.wkType) wkTypeEl.value = existing.wkType;
 
-        setInputValue('entryDur', existing.dur ?? 60, 'vEntryDur');
+        setInputValue('entryDur', existing.dur ?? 60, 'vEntryDur', 'dur');
         setInputValue('entryPse', existing.pse ?? 6, 'vEntryPse', 'wkPse');
         setInputValue('entryFcMedia', existing.fcmedia ?? 142);
         
@@ -477,6 +477,18 @@ function handleEntryDateChange() {
         if (notesEl) notesEl.value = existing.notes || '';
     } else {
         if (editIndicator) editIndicator.style.display = 'none';
+        [
+            ['entrySonoQ', 'vEntrySonoQ', 'sonoQ'],
+            ['entrySensacao', 'vEntrySensacao', 'sensacao'],
+            ['entryPsr', 'vEntryPsr', 'prs'],
+            ['entryEstresse', 'vEntryEstresse', 'estresse'],
+            ['entryDorGeral', 'vEntryDor', 'dor'],
+            ['entryDur', 'vEntryDur', 'dur'],
+            ['entryPse', 'vEntryPse', 'wkPse']
+        ].forEach(([id, valId, key]) => {
+            const el = document.getElementById(id);
+            if (el) sv(el, valId, key);
+        });
     }
 
     updateLiveEntryPreview();
@@ -512,7 +524,7 @@ function copyPreviousDayToForm() {
     }
 
     setInputValue('entrySonoQ', prev.sonoQ ?? 7, 'vEntrySonoQ', 'sonoQ');
-    setInputValue('entrySensacao', prev.sensacao ?? 7, 'vEntrySensacao');
+    setInputValue('entrySensacao', prev.sensacao ?? 7, 'vEntrySensacao', 'sensacao');
     setInputValue('entrySonoWatch', prev.sonoWatch ?? 80);
     setInputValue('entrySonoH', prev.sonoH ?? 7.5);
     setInputValue('entryHrv', prev.hrv ?? 75);
@@ -523,7 +535,7 @@ function copyPreviousDayToForm() {
     setInputValue('entryDorManha', prev.dorManha ?? 0);
     setInputValue('entryDorMeio', prev.dorMeio ?? 0);
     setInputValue('entryDorNoite', prev.dorNoite ?? 0);
-    setInputValue('entryDorGeral', prev.dor ?? 0, 'vEntryDor');
+    setInputValue('entryDorGeral', prev.dor ?? 0, 'vEntryDor', 'dor');
 
     updateLiveEntryPreview();
     alert('Valores de base de ' + prevDateStr + ' copiados para o formulário!');
@@ -540,7 +552,7 @@ function autoCalcDorGeral() {
     const dorSlider = document.getElementById('entryDorGeral');
     if (dorSlider) {
         dorSlider.value = avg;
-        sv(dorSlider, 'vEntryDor');
+        sv(dorSlider, 'vEntryDor', 'dor');
     }
 }
 
@@ -550,7 +562,7 @@ function autoCalcDorGeral() {
 function handleWkTypeChange() {
     const wkType = document.getElementById('entryWkType')?.value;
     if (wkType === 'Repouso Total') {
-        setInputValue('entryDur', 0, 'vEntryDur');
+        setInputValue('entryDur', 0, 'vEntryDur', 'dur');
         setInputValue('entryPse', 0, 'vEntryPse', 'wkPse');
     }
     updateLiveEntryPreview();

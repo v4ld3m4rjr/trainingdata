@@ -76,6 +76,22 @@ function sv(slider, valId, scaleKey) {
     if (!valEl) return;
 
     const val = parseFloat(slider.value);
+    const descEl = document.getElementById('desc_' + slider.id) || (scaleKey ? document.getElementById('desc_' + scaleKey) : null);
+
+    if (scaleKey === 'dur') {
+        valEl.textContent = slider.value + 'm';
+        if (descEl) {
+            let desc = '';
+            if (val === 0) desc = 'Descanso / Sem treino';
+            else if (val < 30) desc = 'Sessão muito curta — Mobilidade ou aquecimento';
+            else if (val < 60) desc = 'Sessão curta — Estímulo rápido ou regenerativo';
+            else if (val < 90) desc = 'Sessão padrão — Duração ideal de treino';
+            else if (val < 120) desc = 'Sessão longa — Volume elevado';
+            else desc = 'Sessão muito longa — Alta demanda energética';
+            descEl.innerHTML = `<strong>${val}m:</strong> ${desc}`;
+        }
+        return;
+    }
 
     if (scaleKey && typeof SCALE_LEGENDS !== 'undefined' && SCALE_LEGENDS[scaleKey]) {
         const info = SCALE_LEGENDS[scaleKey];
@@ -85,25 +101,25 @@ function sv(slider, valId, scaleKey) {
         valEl.textContent = val;
 
         // Update live descriptor hint below slider
-        const descEl = document.getElementById('desc_' + scaleKey);
         if (descEl) {
             descEl.innerHTML = `<strong>${val}:</strong> ${desc}`;
         }
     } else {
-        valEl.textContent = slider.value + (valId === 'vSonoH' ? 'h' : valId === 'vWkDur' ? 'm' : '');
+        valEl.textContent = slider.value + (valId === 'vSonoH' ? 'h' : valId === 'vWkDur' || valId === 'vEntryDur' ? 'm' : '');
     }
 }
 
 /**
  * Show Detailed Scale Legend in Modal
  */
-function showScaleLegend(scaleKey) {
+function showScaleLegend(scaleKey, targetSliderId) {
     if (typeof SCALE_LEGENDS === 'undefined' || !SCALE_LEGENDS[scaleKey]) return;
     const info = SCALE_LEGENDS[scaleKey];
 
     const titleEl = document.getElementById('scaleLegendTitle');
     const contentEl = document.getElementById('scaleLegendContent');
-    const sliderEl = document.getElementById(scaleKey);
+    const resolvedSliderId = targetSliderId || scaleKey;
+    const sliderEl = document.getElementById(resolvedSliderId);
     const currentVal = sliderEl ? parseFloat(sliderEl.value) : -1;
 
     if (titleEl) titleEl.textContent = `📋 Legenda: ${info.title}`;
@@ -114,7 +130,7 @@ function showScaleLegend(scaleKey) {
             const isSelected = (i === currentVal);
             const desc = info.descriptions[i] || '';
             html += `
-                <div class="scale-legend-row ${isSelected ? 'selected' : ''}" onclick="selectScaleValue('${scaleKey}', ${i})">
+                <div class="scale-legend-row ${isSelected ? 'selected' : ''}" onclick="selectScaleValue('${scaleKey}', ${i}, '${resolvedSliderId}')">
                     <div class="scale-num-badge">${i}</div>
                     <div class="scale-desc-text">${desc}</div>
                     ${isSelected ? '<span class="scale-selected-check">✓ Selecionado</span>' : ''}
@@ -131,16 +147,23 @@ function showScaleLegend(scaleKey) {
 /**
  * Quick select value from legend modal
  */
-function selectScaleValue(scaleKey, val) {
-    const sliderEl = document.getElementById(scaleKey);
+function selectScaleValue(scaleKey, val, targetSliderId) {
+    const resolvedSliderId = targetSliderId || scaleKey;
+    const sliderEl = document.getElementById(resolvedSliderId);
     if (sliderEl) {
         sliderEl.value = val;
         const valMap = {
             sonoQ: 'vSonoQ', fadiga: 'vFadiga', estresse: 'vEstresse',
             doms: 'vDoms', humor: 'vHumor', tqr: 'vTqr',
-            prs: 'vPrs', dor: 'vDor', motivacao: 'vMotivacao', wkPse: 'vWkPse'
+            prs: 'vPrs', dor: 'vDor', motivacao: 'vMotivacao', wkPse: 'vWkPse',
+            entrySonoQ: 'vEntrySonoQ', entrySensacao: 'vEntrySensacao',
+            entryPsr: 'vEntryPsr', entryEstresse: 'vEntryEstresse',
+            entryDorGeral: 'vEntryDor', entryPse: 'vEntryPse'
         };
-        sv(sliderEl, valMap[scaleKey], scaleKey);
+        sv(sliderEl, valMap[resolvedSliderId] || valMap[scaleKey], scaleKey);
+        if (resolvedSliderId.startsWith('entry') && typeof updateLiveEntryPreview === 'function') {
+            updateLiveEntryPreview();
+        }
     }
     closeModal('scaleLegendModal');
 }

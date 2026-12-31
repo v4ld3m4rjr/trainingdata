@@ -134,6 +134,7 @@
             <button type="button" class="main-nav-pill" id="topTabTable" onclick="switchMainTab('table')">📊 Planilha</button>
             <button type="button" class="main-nav-pill" id="topTabTrends" onclick="switchMainTab('trends')">📈 Gráficos</button>
             <button type="button" class="main-nav-pill" id="topTabScience" onclick="switchMainTab('science')">📚 Metodologia</button>
+            <button type="button" class="main-nav-pill" onclick="openModal('curriculumModal')">👤 Perfil</button>
         </div>
 
 
@@ -514,7 +515,7 @@
                         <div class="slider-header">
                             <label>Qualidade do Sono (0 a 10)</label>
                             <div class="slider-header-actions">
-                                <button type="button" class="btn-scale-info" onclick="showScaleLegend('sonoQ')">ℹ️ Legenda</button>
+                                <button type="button" class="btn-scale-info" onclick="showScaleLegend('sonoQ', 'entrySonoQ')">ℹ️ Legenda</button>
                                 <span class="slider-val" id="vEntrySonoQ">7</span>
                             </div>
                         </div>
@@ -527,10 +528,14 @@
                     <div class="slider-group">
                         <div class="slider-header">
                             <label>Sensação ao Acordar (0 a 10)</label>
-                            <span class="slider-val" id="vEntrySensacao">7</span>
+                            <div class="slider-header-actions">
+                                <button type="button" class="btn-scale-info" onclick="showScaleLegend('sensacao', 'entrySensacao')">ℹ️ Legenda</button>
+                                <span class="slider-val" id="vEntrySensacao">7</span>
+                            </div>
                         </div>
-                        <input type="range" id="entrySensacao" min="0" max="10" value="7" oninput="sv(this,'vEntrySensacao'); updateLiveEntryPreview();">
+                        <input type="range" id="entrySensacao" min="0" max="10" value="7" oninput="sv(this,'vEntrySensacao','sensacao'); updateLiveEntryPreview();">
                         <div class="slider-labels"><span>0 (Muito cansado)</span><span>10 (Revitalizado)</span></div>
+                        <div class="slider-desc-hint" id="desc_entrySensacao"><strong>7:</strong> Bom — Disposição positiva ao acordar</div>
                     </div>
 
                     <!-- Grid: Sono Relógio + Horas de Sono -->
@@ -562,7 +567,7 @@
                         <div class="slider-header">
                             <label>PSR — Recuperação e Estresse (0 a 10)</label>
                             <div class="slider-header-actions">
-                                <button type="button" class="btn-scale-info" onclick="showScaleLegend('prs')">ℹ️ Legenda</button>
+                                <button type="button" class="btn-scale-info" onclick="showScaleLegend('prs', 'entryPsr')">ℹ️ Legenda</button>
                                 <span class="slider-val" id="vEntryPsr">7</span>
                             </div>
                         </div>
@@ -576,12 +581,13 @@
                         <div class="slider-header">
                             <label>Nível de Estresse Geral (0 a 10)</label>
                             <div class="slider-header-actions">
-                                <button type="button" class="btn-scale-info" onclick="showScaleLegend('estresse')">ℹ️ Legenda</button>
+                                <button type="button" class="btn-scale-info" onclick="showScaleLegend('estresse', 'entryEstresse')">ℹ️ Legenda</button>
                                 <span class="slider-val" id="vEntryEstresse">3</span>
                             </div>
                         </div>
                         <input type="range" id="entryEstresse" min="0" max="10" value="3" oninput="sv(this,'vEntryEstresse','estresse'); updateLiveEntryPreview();">
                         <div class="slider-labels"><span>0 (Nenhum)</span><span>10 (Extremo)</span></div>
+                        <div class="slider-desc-hint" id="desc_entryEstresse"><strong>3:</strong> Baixo — Estresse cotidiano leve e controlado</div>
                     </div>
                 </div>
 
@@ -609,10 +615,14 @@
                     <div class="slider-group">
                         <div class="slider-header">
                             <label>Dor Geral Média (0 a 10)</label>
-                            <span class="slider-val" id="vEntryDor">0</span>
+                            <div class="slider-header-actions">
+                                <button type="button" class="btn-scale-info" onclick="showScaleLegend('dor', 'entryDorGeral')">ℹ️ Legenda</button>
+                                <span class="slider-val" id="vEntryDor">0</span>
+                            </div>
                         </div>
-                        <input type="range" id="entryDorGeral" min="0" max="10" value="0" oninput="sv(this,'vEntryDor'); updateLiveEntryPreview();">
+                        <input type="range" id="entryDorGeral" min="0" max="10" value="0" oninput="sv(this,'vEntryDor','dor'); updateLiveEntryPreview();">
                         <div class="slider-labels"><span>0 (Sem dor)</span><span>10 (Insuportável)</span></div>
+                        <div class="slider-desc-hint" id="desc_entryDorGeral"><strong>0:</strong> Sem dor — Total conforto físico</div>
                     </div>
 
                     <div class="form-group" style="margin-bottom:0">
@@ -637,15 +647,16 @@
                             <label>Duração do Treino (minutos)</label>
                             <span class="slider-val" id="vEntryDur">60m</span>
                         </div>
-                        <input type="range" id="entryDur" min="0" max="240" step="5" value="60" oninput="sv(this,'vEntryDur'); updateLiveEntryPreview();">
+                        <input type="range" id="entryDur" min="0" max="240" step="5" value="60" oninput="sv(this,'vEntryDur','dur'); updateLiveEntryPreview();">
                         <div class="slider-labels"><span>0m (Descanso)</span><span>240m</span></div>
+                        <div class="slider-desc-hint" id="desc_entryDur"><strong>60m:</strong> Sessão padrão — Duração ideal de treino</div>
                     </div>
 
                     <div class="slider-group">
                         <div class="slider-header">
                             <label>PSE — Percepção Subjetiva de Esforço (Borg CR-10)</label>
                             <div class="slider-header-actions">
-                                <button type="button" class="btn-scale-info" onclick="showScaleLegend('wkPse')">ℹ️ Legenda</button>
+                                <button type="button" class="btn-scale-info" onclick="showScaleLegend('wkPse', 'entryPse')">ℹ️ Legenda</button>
                                 <span class="slider-val" id="vEntryPse">6</span>
                             </div>
                         </div>
@@ -790,38 +801,6 @@
             </div>
         </div>
 
-    </div>
-</div>
-
-<!-- ==================== FIXED iOS TRANSLUCENT BOTTOM TAB BAR ==================== -->
-<div class="bottom-nav">
-    <div class="nav-item active" id="tabNavToday" onclick="switchMainTab('today')">
-        <span class="nav-icon">☀️</span>
-        <span>Hoje</span>
-    </div>
-    <div class="nav-item" id="tabNavEntry" onclick="switchMainTab('entry')">
-        <span class="nav-icon">✍️</span>
-        <span>Preenchimento</span>
-    </div>
-    <div class="nav-item" id="tabNavNeuroAI" onclick="switchMainTab('neuroAI')">
-        <span class="nav-icon">🧠</span>
-        <span>Avaliação IA</span>
-    </div>
-    <div class="nav-item" id="tabNavTable" onclick="switchMainTab('table')">
-        <span class="nav-icon">📊</span>
-        <span>Planilha</span>
-    </div>
-    <div class="nav-item" id="tabNavTrends" onclick="switchMainTab('trends')">
-        <span class="nav-icon">📈</span>
-        <span>Gráficos</span>
-    </div>
-    <div class="nav-item" id="tabNavScience" onclick="switchMainTab('science')">
-        <span class="nav-icon">📚</span>
-        <span>Metodologia</span>
-    </div>
-    <div class="nav-item" onclick="openModal('curriculumModal')">
-        <span class="nav-icon">👤</span>
-        <span>Perfil</span>
     </div>
 </div>
 

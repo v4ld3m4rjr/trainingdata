@@ -12,15 +12,6 @@ function switchMainTab(tab) {
         science: document.getElementById('viewScience')
     };
 
-    const navItems = {
-        today: document.getElementById('tabNavToday'),
-        entry: document.getElementById('tabNavEntry'),
-        neuroAI: document.getElementById('tabNavNeuroAI'),
-        table: document.getElementById('tabNavTable'),
-        trends: document.getElementById('tabNavTrends'),
-        science: document.getElementById('tabNavScience')
-    };
-
     const topTabs = {
         today: document.getElementById('topTabToday'),
         entry: document.getElementById('topTabEntry'),
@@ -33,7 +24,6 @@ function switchMainTab(tab) {
     // Hide all views and remove active class
     Object.keys(views).forEach(k => {
         if (views[k]) views[k].style.display = k === tab ? 'block' : 'none';
-        if (navItems[k]) navItems[k].classList.toggle('active', k === tab);
         if (topTabs[k]) topTabs[k].classList.toggle('active', k === tab);
     });
 
