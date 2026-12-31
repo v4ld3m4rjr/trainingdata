@@ -177,7 +177,7 @@
             <!-- Large iOS Title -->
             <div class="top-title-wrap" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:8px">
                 <div>
-                    <h1 class="top-large-title">Today</h1>
+                    <h1 class="top-large-title">Hoje</h1>
                     <div id="headerDate" style="font-size:13px;color:var(--text-tertiary);font-weight:500;margin-top:2px">Hoje, Atleta</div>
                 </div>
                 <div id="sbStatusBadge" class="badge-status-pill" onclick="openModal('supabaseConfigModal')" style="cursor:pointer;font-size:11.5px;padding:5px 10px;border-radius:14px;background:rgba(52,199,89,0.12);color:var(--green);font-weight:700;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(52,199,89,0.25);transition:all .2s ease">
@@ -185,12 +185,12 @@
                 </div>
             </div>
 
-            <!-- iOS Segmented Control (Recovery | Exertion | Energy) -->
+            <!-- iOS Segmented Control (Recuperação | Esforço | Energia) -->
             <div class="segmented-control-wrap">
                 <div class="segmented-control">
-                    <button type="button" class="segment-btn active" id="segRecovery" onclick="switchSegment('recovery')">Recovery</button>
-                    <button type="button" class="segment-btn" id="segExertion" onclick="switchSegment('exertion')">Exertion</button>
-                    <button type="button" class="segment-btn" id="segEnergy" onclick="switchSegment('energy')">Energy</button>
+                    <button type="button" class="segment-btn active" id="segRecovery" onclick="switchSegment('recovery')">Recuperação</button>
+                    <button type="button" class="segment-btn" id="segExertion" onclick="switchSegment('exertion')">Esforço</button>
+                    <button type="button" class="segment-btn" id="segEnergy" onclick="switchSegment('energy')">Energia</button>
                 </div>
             </div>
 
@@ -200,7 +200,7 @@
                 <!-- 1. Recovery Hero Card -->
                 <div class="card recovery-hero-card">
                     <div class="recovery-status-title">
-                        <span id="recStatusTitle">Recovering</span>
+                        <span id="recStatusTitle">Sem dados</span>
                         <button type="button" class="card-help-btn" onclick="openHelpModal('recovery')">?</button>
                     </div>
 
@@ -208,36 +208,36 @@
                     <div class="recovery-color-bar" id="recColorBar"></div>
 
                     <!-- Big Central Recovery Percentage -->
-                    <div class="recovery-big-score" id="valRecoveryScore">49%</div>
-                    <div class="recovery-update-time" id="recUpdateTime">Last update: 08:10</div>
+                    <div class="recovery-big-score" id="valRecoveryScore">--%</div>
+                    <div class="recovery-update-time" id="recUpdateTime">Aguardando registros do Supabase</div>
 
                     <!-- Clinical Coaching Description -->
                     <div class="recovery-coaching-text" id="recCoachingText">
-                        Your Recovery today indicates that your body is in a state of recovery and you should consider training at a moderate or reduced load.
+                        Nenhum registro encontrado ainda. Vá na aba Preenchimento para salvar os dados de hoje.
                     </div>
 
-                    <!-- Biometrics: HRV (Variabilidade da FC) & Resting Heart Rate -->
+                    <!-- Biometrics: HRV & Resting Heart Rate -->
                     <div class="bio-metrics-row">
                         <!-- HRV Pill -->
-                        <div class="bio-pill" onclick="openModal('questionnaireModal')" style="cursor:pointer" title="Variabilidade da Frequência Cardíaca (rMSSD)">
+                        <div class="bio-pill" onclick="openModal('questionnaireModal')" style="cursor:pointer" title="Recuperação do sistema nervoso (HRV)">
                             <div class="bio-icon">⚡</div>
                             <div>
-                                <div class="bio-val-main" id="bioHrvVal">85 <span style="font-size:12px;font-weight:600;color:var(--text-tertiary)">ms</span></div>
+                                <div class="bio-val-main" id="bioHrvVal">-- <span style="font-size:12px;font-weight:600;color:var(--text-tertiary)">ms</span></div>
                                 <div class="bio-sub-label">
-                                    <span>HRV</span>
-                                    <span id="bioHrvDelta" class="bio-delta-down">-14% (99) ↓</span>
+                                    <span>HRV (Recuperação)</span>
+                                    <span id="bioHrvDelta" class="bio-delta-down">--</span>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Resting HR Pill -->
-                        <div class="bio-pill" onclick="openModal('workoutModal')" style="cursor:pointer" title="Frequência Cardíaca de Repouso">
+                        <div class="bio-pill" onclick="openModal('workoutModal')" style="cursor:pointer" title="Batimentos cardíacos em repouso">
                             <div class="bio-icon">❤️</div>
                             <div>
-                                <div class="bio-val-main" id="bioRhrVal">40 <span style="font-size:12px;font-weight:600;color:var(--text-tertiary)">bpm</span></div>
+                                <div class="bio-val-main" id="bioRhrVal">-- <span style="font-size:12px;font-weight:600;color:var(--text-tertiary)">bpm</span></div>
                                 <div class="bio-sub-label">
-                                    <span>RHR</span>
-                                    <span id="bioRhrDelta" class="bio-delta-down">-7% (43) ↓</span>
+                                    <span>FC em Repouso</span>
+                                    <span id="bioRhrDelta" class="bio-delta-down">--</span>
                                 </div>
                             </div>
                         </div>
@@ -246,24 +246,24 @@
 
                 <!-- 2. Recovery Per Day (7-Day Vertical Bar Chart Card) -->
                 <div class="card daily-chart-card">
-                    <div class="daily-chart-title">Recovery Per Day</div>
+                    <div class="daily-chart-title">Recuperação por Dia</div>
                     <div class="daily-bars-container" id="recDailyBars">
                         <!-- Injected dynamically by dashboard.js (7 daily columns) -->
                     </div>
                     <div class="daily-chart-footer">
-                        <span>Weekly Average:</span>
-                        <strong id="recWeeklyAvg">52% ↓</strong>
+                        <span>Média da Semana:</span>
+                        <strong id="recWeeklyAvg">--%</strong>
                     </div>
                 </div>
 
                 <!-- 3. Sleep & Subjective Recovery Details Card -->
                 <div class="card">
                     <div class="card-header">
-                        <div class="card-title">Qualidade do Sono & Fadiga</div>
-                        <span id="sleepQualityBadge" style="font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-light);padding:3px 8px;border-radius:6px">8h 48m</span>
+                        <div class="card-title">Sono & Disposição</div>
+                        <span id="sleepQualityBadge" style="font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-light);padding:3px 8px;border-radius:6px">--</span>
                     </div>
                     <div style="font-size:13.5px;color:var(--text-secondary);line-height:1.5;margin-bottom:14px">
-                        Sua duração de sono e índice Hooper (<strong id="hooperBadge">12/28</strong>) refletem níveis controlados de estresse e suporte favorável à modulação autonômica vagal.
+                        Seu sono e nível de cansaço (<strong id="hooperBadge">--</strong>) mostram como seu corpo descansou para o treino de hoje.
                     </div>
                     <div class="pill-btn-group">
                         <button type="button" class="btn-pill-action blue" onclick="openModal('questionnaireModal')">Responder Questionário</button>
@@ -279,7 +279,7 @@
                 <!-- 1. Exertion Hero Card with Circular Gauge -->
                 <div class="card exertion-hero-card">
                     <div class="recovery-status-title">
-                        <span>Exertion & Target Zone</span>
+                        <span>Esforço & Meta do Dia</span>
                         <button type="button" class="card-help-btn" onclick="openHelpModal('exertion')">?</button>
                     </div>
 
@@ -296,53 +296,53 @@
 
                         <!-- Center Content -->
                         <div class="gauge-center-content">
-                            <div class="gauge-center-sub" id="gaugeCenterSub">Moderate</div>
-                            <div class="gauge-center-val" id="valExertionScore">4,6</div>
+                            <div class="gauge-center-sub" id="gaugeCenterSub">Sem dados</div>
+                            <div class="gauge-center-val" id="valExertionScore">--</div>
                         </div>
                     </div>
 
                     <!-- Target Zone Legend -->
                     <div class="target-zone-legend">
                         <span class="target-zone-square"></span>
-                        <span id="targetExertionLabel">Target Exertion Zone: 3.9 - 5.9</span>
+                        <span id="targetExertionLabel">Zona Ideal de Esforço: --</span>
                     </div>
 
                     <!-- Exertion Coaching Description -->
                     <div class="recovery-coaching-text" id="exertionCoachingText">
-                        Your Recovery was Moderate today and you are within your Target Exertion Zone, try to keep your Exertion below 5.9 to fully Recover tomorrow.
+                        Registre seus dados para calcular sua meta de esforço do dia.
                     </div>
                 </div>
 
                 <!-- 2. Total Per Day (7-Day Exertion Bars) -->
                 <div class="card daily-chart-card">
-                    <div class="daily-chart-title">Total Per Day</div>
+                    <div class="daily-chart-title">Esforço por Dia</div>
                     <div class="daily-bars-container" id="exertionDailyBars">
                         <!-- Injected dynamically by dashboard.js (7 exertion columns) -->
                     </div>
                     <div class="daily-chart-footer">
-                        <span>Weekly Average:</span>
-                        <strong id="exertionWeeklyAvg">5,6 ↓</strong>
+                        <span>Média da Semana:</span>
+                        <strong id="exertionWeeklyAvg">--</strong>
                     </div>
                 </div>
 
                 <!-- 3. Heart Rate & Intensity Zones Analysis Card -->
                 <div class="card">
                     <div class="card-header">
-                        <div class="card-title">Today's Heart Rate Analysis</div>
-                        <span style="font-size:12px;font-weight:700;color:var(--text-tertiary)">Zonas de FC</span>
+                        <div class="card-title">Zonas de Batimento Cardíaco</div>
+                        <span style="font-size:12px;font-weight:700;color:var(--text-tertiary)">Intensidade</span>
                     </div>
                     <div style="font-size:13px;color:var(--text-secondary);margin-bottom:12px">
-                        Distribuição do tempo nas zonas metabólicas e cardiovasculares calculadas:
+                        Distribuição do esforço entre treino leve, moderado e intenso:
                     </div>
                     <div style="display:flex;height:10px;border-radius:5px;overflow:hidden;margin-bottom:8px">
-                        <div style="width:30%;background:#32ade6" title="Z1 / Recuperação"></div>
-                        <div style="width:45%;background:#007aff" title="Z2 / Aeróbio"></div>
-                        <div style="width:25%;background:#ff9500" title="Z3 / Limiar"></div>
+                        <div style="width:30%;background:#32ade6" title="Leve"></div>
+                        <div style="width:45%;background:#007aff" title="Moderado"></div>
+                        <div style="width:25%;background:#ff9500" title="Intenso"></div>
                     </div>
                     <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-tertiary);font-weight:600">
-                        <span>Z1 (Regen): <strong>18m</strong></span>
-                        <span>Z2 (Base): <strong>32m</strong></span>
-                        <span>Z3 (Carga): <strong>14m</strong></span>
+                        <span>Leve</span>
+                        <span>Moderado</span>
+                        <span>Intenso</span>
                     </div>
                     <div class="pill-btn-group" style="margin-top:16px">
                         <button type="button" class="btn-pill-action blue" onclick="openModal('workoutModal')">Novo Treino</button>
@@ -357,25 +357,25 @@
                 <!-- 1. Energy & Carga Card -->
                 <div class="card">
                     <div class="card-header">
-                        <div class="card-title">Carga de Treino & TSS</div>
-                        <span id="energyTssBadge" style="font-size:13px;font-weight:800;color:var(--orange);background:var(--orange-light);padding:3px 10px;border-radius:6px">65 TSS</span>
+                        <div class="card-title">Carga e Cansaço Acumulado</div>
+                        <span id="energyTssBadge" style="font-size:13px;font-weight:800;color:var(--orange);background:var(--orange-light);padding:3px 10px;border-radius:6px">--</span>
                     </div>
                     <div style="font-size:13.5px;color:var(--text-secondary);line-height:1.5;margin-bottom:16px">
-                        A carga acumulada de hoje combina volume, intensidade e esforço percebido (TRIMP & PSE).
+                        Mostra o equilíbrio entre o seu condicionamento físico e o cansaço acumulado dos últimos treinos.
                     </div>
                     <div class="bio-metrics-row">
                         <div class="bio-pill">
                             <div class="bio-icon">📊</div>
                             <div>
-                                <div class="bio-val-main" id="valAtl">48</div>
-                                <div class="bio-sub-label">ATL (Carga Aguda)</div>
+                                <div class="bio-val-main" id="valAtl">--</div>
+                                <div class="bio-sub-label">Cansaço Recente (7d)</div>
                             </div>
                         </div>
                         <div class="bio-pill">
                             <div class="bio-icon">📈</div>
                             <div>
-                                <div class="bio-val-main" id="valCtl">52</div>
-                                <div class="bio-sub-label">CTL (Fitness Crônico)</div>
+                                <div class="bio-val-main" id="valCtl">--</div>
+                                <div class="bio-sub-label">Condicionamento (42d)</div>
                             </div>
                         </div>
                     </div>
@@ -383,8 +383,8 @@
                         <div class="bio-pill">
                             <div class="bio-icon">⚖️</div>
                             <div>
-                                <div class="bio-val-main" id="valTsb" style="color:var(--green)">+4</div>
-                                <div class="bio-sub-label">TSB (Balanço de Carga)</div>
+                                <div class="bio-val-main" id="valTsb" style="color:var(--green)">--</div>
+                                <div class="bio-sub-label">Saldo de Energia</div>
                             </div>
                         </div>
                         <div class="bio-pill">
@@ -553,7 +553,7 @@
                     <!-- Grid: HRV Matinal + FC Repouso -->
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
                         <div class="form-group" style="margin-bottom:0">
-                            <label style="font-size:12.5px">⚡ HRV Matinal (ms rMSSD)</label>
+                            <label style="font-size:12.5px">⚡ HRV ao Acordar (ms)</label>
                             <input type="number" id="entryHrv" class="form-control" placeholder="Ex: 78" min="10" max="250" value="75" oninput="updateLiveEntryPreview()">
                         </div>
                         <div class="form-group" style="margin-bottom:0">
@@ -565,7 +565,7 @@
                     <!-- PSR (Kellmann & Kallus) -->
                     <div class="slider-group">
                         <div class="slider-header">
-                            <label>PSR — Recuperação e Estresse (0 a 10)</label>
+                            <label>Sensação de Recuperação (0 a 10)</label>
                             <div class="slider-header-actions">
                                 <button type="button" class="btn-scale-info" onclick="showScaleLegend('prs', 'entryPsr')">ℹ️ Legenda</button>
                                 <span class="slider-val" id="vEntryPsr">7</span>
@@ -654,7 +654,7 @@
 
                     <div class="slider-group">
                         <div class="slider-header">
-                            <label>PSE — Percepção Subjetiva de Esforço (Borg CR-10)</label>
+                            <label>Esforço do Treino (0 a 10)</label>
                             <div class="slider-header-actions">
                                 <button type="button" class="btn-scale-info" onclick="showScaleLegend('wkPse', 'entryPse')">ℹ️ Legenda</button>
                                 <span class="slider-val" id="vEntryPse">6</span>
@@ -679,15 +679,15 @@
                 <!-- 5. Live Preview / Cálculos Científicos em Tempo Real -->
                 <div class="card" style="background:linear-gradient(135deg, #1c1c1e 0%, #2c2c2e 100%);color:#ffffff;margin-bottom:18px;border:1px solid rgba(255,255,255,0.08)">
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-                        <span style="font-size:13px;font-weight:700;color:var(--cyan);text-transform:uppercase;letter-spacing:0.5px">🔬 Cálculo em Tempo Real (Fórmulas da Planilha)</span>
+                        <span style="font-size:13px;font-weight:700;color:var(--cyan);text-transform:uppercase;letter-spacing:0.5px">📊 Resumo do Dia em Tempo Real</span>
                         <span id="previewZoneBadge" style="font-size:11.5px;padding:3px 8px;border-radius:6px;background:rgba(52,199,89,0.2);color:#34c759;font-weight:700">Zona Ideal</span>
                     </div>
 
                     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center;margin-bottom:12px">
                         <div style="background:rgba(255,255,255,0.06);padding:10px 6px;border-radius:10px">
-                            <div style="font-size:11px;color:#aeaeb2;margin-bottom:2px">TRIMP (Banister)</div>
+                            <div style="font-size:11px;color:#aeaeb2;margin-bottom:2px">Carga do Treino</div>
                             <div id="prevTrimp" style="font-size:20px;font-weight:900;color:#e879f9">360</div>
-                            <div style="font-size:10px;color:#8e8e93">PSE × Min</div>
+                            <div style="font-size:10px;color:#8e8e93">Esforço × Min</div>
                         </div>
                         <div style="background:rgba(255,255,255,0.06);padding:10px 6px;border-radius:10px">
                             <div style="font-size:11px;color:#aeaeb2;margin-bottom:2px">TSS (Coggan)</div>

@@ -56,21 +56,21 @@ function calcNeuroMetrics(selectedDateStr) {
     let quadrantDesc = '';
 
     if (parasympatheticPct >= 64) {
-        quadrantTitle = 'Predomínio Parassimpático (Anabólico / Tônus Vagal Elevado)';
+        quadrantTitle = 'Corpo Bem Recuperado (Energia Alta)';
         quadrantBadgeClass = 'badge-vagal';
-        quadrantDesc = 'O organismo encontra-se em estado profundo de recuperação celular e plasticidade neural. O freio vagal está ativo, o que favorece reparo tecidual, biogênese e absorção de novas cargas motoras.';
+        quadrantDesc = 'Seu corpo está bem descansado, relaxado e pronto para se recuperar rápido e aproveitar treinos mais fortes.';
     } else if (parasympatheticPct >= 48) {
-        quadrantTitle = 'Equilíbrio Autonômico Eutônico (Homeostase / Prontidão)';
+        quadrantTitle = 'Equilíbrio Normal (Pronto para Treinar)';
         quadrantBadgeClass = 'badge-eutonic';
-        quadrantDesc = 'Equilíbrio dinâmico ideal entre os ramos simpático e parassimpático. O sistema neuromuscular e os reflexos corticomotores respondem com rapidez e estabilidade homeostática.';
+        quadrantDesc = 'Bom equilíbrio entre descanso e disposição. Seu corpo responde bem a treinos regulares sem sinais de sobrecarga.';
     } else if (parasympatheticPct >= 34) {
-        quadrantTitle = 'Hiperativação Simpática Aguda (Reação de Alarme / Estresse)';
+        quadrantTitle = 'Corpo em Alerta (Cansaço Moderado)';
         quadrantBadgeClass = 'badge-sympathetic';
-        quadrantDesc = 'Ativação do eixo simpato-adrenal com elevação relativa do tônus adrenérgico. Típico após treinos extenuantes ou períodos de estresse psicofisiológico. Requer atenção à restauração noturna.';
+        quadrantDesc = 'Seu organismo está um pouco mais acelerado ou cansado, comum após treinos pesados ou dias estressantes. Capriche no sono hoje.';
     } else {
-        quadrantTitle = 'Supressão Autonômica & Fadiga Central (Risco de Overreaching)';
+        quadrantTitle = 'Sinal de Esgotamento (Precisa Descansar)';
         quadrantBadgeClass = 'badge-exhaustion';
-        quadrantDesc = 'Tanto a modulação vagal quanto a reserva simpática apresentam sinais de esgotamento. Fadiga neuroendócrina instalada. Indicação mandatória de descarregamento neural e regeneração ativa.';
+        quadrantDesc = 'Seu corpo está mostrando sinais claros de cansaço acumulado. Hoje o ideal é descansar ou fazer apenas uma atividade bem leve.';
     }
 
     // 4. Fadiga Central vs. Fadiga Periférica
@@ -449,44 +449,44 @@ function renderNeuroAIAnalysis(dateStr) {
  */
 function generateAutonomicDiagnostic(m) {
     if (m.parasympatheticPct >= 64) {
-        return `<strong>Diagnóstico Autonômico:</strong> O tônus vagal eferente está robusto (${m.hrvCurrent}ms, Z-Score ${m.hrvZScore >= 0 ? '+' : ''}${m.hrvZScore}). A variabilidade batimento-a-batimento confirma atividade parassimpática dominante no nó sinoatrial, acelerando a fosforilação oxidativa mitocondrial e regeneração do glicogênio.`;
+        return `<strong>Como está seu corpo:</strong> Muito bem recuperado (HRV ${m.hrvCurrent}ms). Seu sistema nervoso está tranquilo e preparado para absorver treinos intensos e ganhar condicionamento.`;
     } else if (m.parasympatheticPct >= 48) {
-        return `<strong>Diagnóstico Autonômico:</strong> Equilíbrio eutônico homeostático. Os reflexos barorreceptores e a condutância vascular autonômica operam na faixa fisiológica esperada (${m.hrvCurrent}ms vs média ${m.hrvMean7}ms). O organismo consegue alternar entre prontidão motora e relaxamento sem retenção excessiva de estresse.`;
+        return `<strong>Como está seu corpo:</strong> Em equilíbrio (${m.hrvCurrent}ms vs média ${m.hrvMean7}ms). Seu organismo está alternando bem entre esforço e descanso, sem acúmulo exagerado de estresse.`;
     } else if (m.parasympatheticPct >= 34) {
-        return `<strong>Diagnóstico Autonômico:</strong> Discreto desvio simpático (${m.sympatheticPct}%). A variabilidade cardíaca apresentou atenuação temporária (${m.hrvDeltaPct}%), indicando descarga residual de catecolaminas e vasoconstrição periférica adaptativa. Recomenda-se evitar cafeína excessiva e treinos de altíssimo estresse neuromuscular.`;
+        return `<strong>Como está seu corpo:</strong> Um pouco sobrecarregado (HRV caiu ${m.hrvDeltaPct}%). Indica que ainda há cansaço residual. Evite exagerar no café e nos treinos muito pesados hoje.`;
     } else {
-        return `<strong>Diagnóstico Autonômico:</strong> Alerta de supressão vagal acentuada (Parassimpático ${m.parasympatheticPct}%). Queda substancial da variabilidade rMSSD com elevação da FC de repouso (+${m.rhrDelta} bpm). O sistema nervoso autônomo está demandando restauração e sinaliza exaustão aguda.`;
+        return `<strong>Como está seu corpo:</strong> Sinal de alerta! Sua recuperação caiu bastante e os batimentos em repouso subiram (+${m.rhrDelta} bpm). Seu corpo está pedindo descanso.`;
     }
 }
 
 function generateNeuromuscularDiagnostic(m) {
     if (m.fadigaCentral <= 3.5 && m.fadigaPeriferica <= 3.5) {
-        return `<strong>Acoplamento Excitação-Contração:</strong> Ótimo. A transmissão sináptica na placa motora e o drive corticomotor central estão intactos. Ausência de bloqueio central ou inibição por aferentes do grupo III e IV.`;
+        return `<strong>Músculos e Mente:</strong> Ótimos! Mente disposta e músculos sem dor relevante. Você tem boa coordenação e força disponíveis para treinar.`;
     } else if (m.fadigaCentral > m.fadigaPeriferica) {
-        return `<strong>Predomínio de Fadiga Central:</strong> O córtex motor e as vias descendentes corticoespinhais apresentam maior nível de fadiga do que o músculo esquelético periférico. Perda relativa de drive motivacional e foco. Evite treinos balísticos ou de coordenação fina complexa.`;
+        return `<strong>Cansaço Mental / Sono:</strong> Você está sentindo mais cansaço mental, estresse ou falta de disposição do que dor muscular. Evite treinos muito complexos ou pesados hoje.`;
     } else if (m.fadigaPeriferica >= 5) {
-        return `<strong>Predomínio de Fadiga Periférica (DOMS):</strong> Há sensibilidade nociceptiva muscular e microdanos no citoesqueleto muscular, porém o drive neural central está preservado. Atividades de baixa intensidade ou de grupos musculares não fadigados são bem toleradas.`;
+        return `<strong>Dor Muscular:</strong> Seus músculos estão doloridos do treino anterior, embora sua disposição mental esteja boa. Prefira treinar outros grupos musculares ou fazer algo leve.`;
     } else {
-        return `<strong>Fadiga Mista Balanceada:</strong> Equilíbrio típico entre recuperação muscular e restauração neural. Treinos controlados promovem adaptações positivas sem risco de sobrecarga.`;
+        return `<strong>Cansaço Equilibrado:</strong> Cansaço normal entre mente e músculos. Um treino controlado ajuda a manter a evolução sem exageros.`;
     }
 }
 
 function generateHpaDiagnostic(m) {
     if (m.hooper <= 12 && m.sonoVal >= 7) {
-        return `<strong>Eixo HPA & Sono:</strong> O índice de Hooper (${m.hooper}/40) e a qualidade do sono (${m.sonoVal}/10) apontam ritmo circadiano preservado com liberação noturna normal de hormônio do crescimento (GH) e baixa circulação matinal de cortisol catabólico.`;
+        return `<strong>Sono e Estresse:</strong> Seu sono (${m.sonoVal}/10) e bem-estar geral (${m.hooper}/40) estão ótimos, ajudando seu corpo a se recuperar bem durante a noite.`;
     } else {
-        return `<strong>Eixo HPA & Sono:</strong> Hooper elevado (${m.hooper}/40) ou qualidade de sono comprometida (${m.sonoVal}/10). O estresse psicofisiológico acumulado pode elevar a relação cortisol/testosterona, retardando a síntese proteica. Priorize desaceleração noturna e técnicas respiratórias.`;
+        return `<strong>Sono e Estresse:</strong> Seu sono (${m.sonoVal}/10) ou nível de estresse (${m.hooper}/40) precisa de atenção. Dormir melhor e desacelerar à noite vai acelerar sua recuperação.`;
     }
 }
 
 function generateAllostaticDiagnostic(m) {
-    let text = `Carga Crônica (CTL ${m.ctl}) vs Aguda (ATL ${m.atl}) resulta em TSB de <strong>${m.tsb > 0 ? '+' : ''}${m.tsb}</strong>. `;
+    let text = `Seu condicionamento (${m.ctl}) comparado ao cansaço recente (${m.atl}) dá um saldo de energia de <strong>${m.tsb > 0 ? '+' : ''}${m.tsb}</strong>. `;
     if (m.monotonia > 1.8) {
-        text += `<span style="color:var(--red);font-weight:700">⚠️ Alerta de Monotonia (${m.monotonia}):</span> Cargas de treino muito homogêneas nos últimos 7 dias. Isso sobrecarrega os mesmos circuitos neurais e aumenta o risco de overtraining. Varie a intensidade amanhã.`;
+        text += `<span style="color:var(--red);font-weight:700">⚠️ Atenção à repetição (${m.monotonia}):</span> Seus treinos dos últimos 7 dias foram muito parecidos. Variar entre dias leves e fortes evita lesões e cansaço excessivo.`;
     } else if (m.monotonia > 1.4) {
-        text += `Monotonia moderada (${m.monotonia}). Cargas com variação adequada entre dias fortes e dias recuperativos.`;
+        text += `Boa variação de treinos (${m.monotonia}), alternando bem dias mais fortes e mais leves.`;
     } else {
-        text += `Excelente variação ondulatória de cargas (Monotonia ${m.monotonia}). O sistema neuromuscular responde melhor a estímulos com alternância acentuada de volume e intensidade.`;
+        text += `Excelente variação de treinos (${m.monotonia})! Alternar intensidade e descanso faz o corpo evoluir com mais segurança.`;
     }
     return text;
 }
@@ -494,21 +494,21 @@ function generateAllostaticDiagnostic(m) {
 function generatePrescriptionDiagnostic(m) {
     if (m.neuroScore >= 75 && m.tsb >= -15) {
         return `
-            <div style="margin-bottom:6px"><strong>⚡ Sessão Recomendada:</strong> Treino de Potência / Força Máxima / Hipertrofia Intensa.</div>
-            <div style="margin-bottom:6px"><strong>🎯 Faixa de PSE (Borg CR-10):</strong> 7 a 9 (Forte a Muito Forte). Duração: 60 a 90 min.</div>
-            <div><strong>🧠 Justificativa Neurofuncional:</strong> O sistema nervoso central está com drive eferente elevado, tônus vagal restaurado e alta capacidade de recrutamento de unidades motoras rápidas. Excelente janela para quebra de recordes pessoais (PRs).</div>
+            <div style="margin-bottom:6px"><strong>⚡ Treino Recomendado:</strong> Treino Forte (Força, Potência ou Intensidade Alta).</div>
+            <div style="margin-bottom:6px"><strong>🎯 Esforço ideal (0 a 10):</strong> 7 a 9 (Forte a Muito Forte). Duração: 60 a 90 min.</div>
+            <div><strong>💡 Por quê:</strong> Seu corpo está descansado e com energia alta. É um ótimo dia para buscar evolução ou bater suas metas.</div>
         `;
     } else if (m.neuroScore >= 50) {
         return `
-            <div style="margin-bottom:6px"><strong>⚡ Sessão Recomendada:</strong> Treino Técnico / Resistência Aeróbica Moderada / Musculação Submáxima.</div>
-            <div style="margin-bottom:6px"><strong>🎯 Faixa de PSE (Borg CR-10):</strong> 5 a 6 (Moderado a Pesado Controlado). Duração: 45 a 60 min.</div>
-            <div><strong>🧠 Justificativa Neurofuncional:</strong> O estado autonômico permite manutenção de condicionamento e adaptação estrutural sem incorrer em sobrecarga simpato-adrenal. Mantenha pausas completas entre séries.</div>
+            <div style="margin-bottom:6px"><strong>⚡ Treino Recomendado:</strong> Treino Moderado (Técnica, Cardio leve/moderado ou Musculação controlada).</div>
+            <div style="margin-bottom:6px"><strong>🎯 Esforço ideal (0 a 10):</strong> 5 a 6 (Moderado). Duração: 45 a 60 min.</div>
+            <div><strong>💡 Por quê:</strong> Você está em condições de treinar bem, mas sem exagerar até a exaustão para não acumular cansaço demais.</div>
         `;
     } else {
         return `
-            <div style="margin-bottom:6px"><strong>⚡ Sessão Recomendada:</strong> Regeneração Ativa / Mobilidade / Caminhada Leve / Deload.</div>
-            <div style="margin-bottom:6px"><strong>🎯 Faixa de PSE (Borg CR-10):</strong> 1 a 3 (Muito Leve a Leve). Duração: 20 a 35 min.</div>
-            <div><strong>🧠 Justificativa Neurofuncional:</strong> Sinais de fadiga central ou supressão parassimpática. Estímulos intensos hoje induziriam inibição corticomotora protetora, aumentando exponencialmente o risco de lesões miofasciais e estresse alostático.</div>
+            <div style="margin-bottom:6px"><strong>⚡ Treino Recomendado:</strong> Descanso Ativo, Alongamento, Mobilidade ou Caminhada Leve.</div>
+            <div style="margin-bottom:6px"><strong>🎯 Esforço ideal (0 a 10):</strong> 1 a 3 (Bem Leve). Duração: 20 a 35 min.</div>
+            <div><strong>💡 Por quê:</strong> Seu corpo está cansado. Treinar pesado hoje aumentaria o risco de lesão e atrapalharia seus resultados.</div>
         `;
     }
 }

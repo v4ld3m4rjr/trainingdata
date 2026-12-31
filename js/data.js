@@ -1002,26 +1002,21 @@ const INITIAL_SPREADSHEET_SEED = [
 ];
 
 /**
- * Retrieve all records from localStorage (or populate from initial seed)
+ * Retrieve all records from localStorage (populated from real Supabase data)
  */
 function getData() {
     try {
         const raw = localStorage.getItem(SK.DATA);
         if (raw) {
             const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length > 0) {
+            if (Array.isArray(parsed)) {
                 return parsed;
             }
         }
     } catch (e) {
         console.error('Error reading data:', e);
     }
-    
-    // Fallback to initial seed
-    const initial = JSON.parse(JSON.stringify(INITIAL_SPREADSHEET_SEED));
-    const recalculated = recalcTrainingLoads(initial);
-    saveData(recalculated);
-    return recalculated;
+    return [];
 }
 
 /**

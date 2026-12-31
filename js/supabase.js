@@ -61,8 +61,10 @@ async function syncFromSupabase() {
             updateSupabaseStatusUI('connected', data.length);
             processSupabaseData(data);
         } else {
-            console.log(`[Supabase] Conectado. Tabela [${SUPABASE_CONFIG.table}] pronta para receber registros.`);
+            console.log(`[Supabase] Conectado. Tabela [${SUPABASE_CONFIG.table}] sem registros ainda.`);
+            localStorage.setItem(SK.DATA, '[]');
             updateSupabaseStatusUI('connected', 0);
+            if (typeof refreshAll === 'function') refreshAll();
         }
     } catch (err) {
         sbSyncStatus = 'error';

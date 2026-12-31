@@ -31,7 +31,36 @@ function switchSegment(seg) {
  * Update all dashboard indices and cards
  */
 function updateIndices(data) {
-    if (!data || !data.length) return;
+    if (!data || !data.length) {
+        const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+        setTxt('valRecoveryScore', '--%');
+        setTxt('recStatusTitle', 'Sem dados');
+        setTxt('recUpdateTime', 'Aguardando registros do Supabase');
+        setTxt('recCoachingText', 'Nenhum registro encontrado ainda. Vá na aba Preenchimento para salvar os dados de hoje.');
+        setTxt('bioHrvVal', '-- ms');
+        setTxt('bioHrvDelta', '--');
+        setTxt('bioRhrVal', '-- bpm');
+        setTxt('bioRhrDelta', '--');
+        setTxt('recWeeklyAvg', '--%');
+        setTxt('valExertionScore', '--');
+        setTxt('gaugeCenterSub', 'Sem dados');
+        setTxt('targetExertionLabel', 'Zona Ideal de Esforço: --');
+        setTxt('exertionCoachingText', 'Registre seus dados para calcular sua meta de esforço do dia.');
+        setTxt('exertionWeeklyAvg', '--');
+        setTxt('valAtl', '--');
+        setTxt('valCtl', '--');
+        setTxt('valTsb', '--');
+        setTxt('valMono', '--');
+        setTxt('energyTssBadge', '--');
+        setTxt('sleepQualityBadge', '--');
+        setTxt('hooperBadge', '--');
+        setTxt('trendMostRecentRec', '--%');
+        setTxt('trendAvgRec', '--%');
+        setTxt('trendAvgHrv', '-- ms');
+        renderDailyRecoveryBars([]);
+        renderDailyExertionBars([]);
+        return;
+    }
     const L = data[data.length - 1];
 
     const rec = CL(L.recuperacao || 0, 0, 100);
@@ -43,8 +72,8 @@ function updateIndices(data) {
     const ctl = L.ctl || 45;
     const tsb = L.tsb || (ctl - atl);
     const mono = L.monotonia || 1.1;
-    const hrv = L.hrv || 85;
-    const rhr = L.rhr || (L.fcmedia ? Math.round(L.fcmedia * 0.38) : 42); // Resting Heart Rate
+    const hrv = L.hrv || 0;
+    const rhr = L.rhr || 0;
     const exertion = +(pront / 10).toFixed(1); // 0-10 scale
 
     // ── 1. RECOVERY HERO CARD ──
@@ -55,21 +84,21 @@ function updateIndices(data) {
     const recUpdateTime = document.getElementById('recUpdateTime');
 
     let recThemeColor = '#ffcc00';
-    let statusText = 'Recovering';
-    let coachMsg = 'Your Recovery today indicates that your body is in a state of recovery and you should consider training at a moderate or reduced load.';
+    let statusText = 'Em Recuperação';
+    let coachMsg = 'Seu corpo ainda está se recuperando. Prefira um treino leve ou moderado hoje.';
 
     if (rec >= 67) {
         recThemeColor = '#34c759'; // Apple Green
-        statusText = 'Optimal';
-        coachMsg = 'Seu tônus vagal e sistema autonômico estão excelentes. Você está pronto para sessões de alta intensidade ou progressão de carga.';
+        statusText = 'Ótima';
+        coachMsg = 'Seu corpo está bem descansado e recuperado. Você está pronto para treinos mais fortes hoje!';
     } else if (rec >= 40) {
         recThemeColor = '#a4cd39'; // Lime Green / Yellow
-        statusText = 'Recovering';
-        coachMsg = 'Sua recuperação de hoje indica que o corpo está em processo de restauração metabólica. Mantenha os treinos em zona de esforço moderada.';
+        statusText = 'Em Recuperação';
+        coachMsg = 'Sua recuperação de hoje está moderada. Faça um treino controlado para não sobrecarregar o corpo.';
     } else {
         recThemeColor = '#ff3b30'; // Apple Red
-        statusText = 'Resting';
-        coachMsg = 'Fadiga ou estresse fisiológico detectados. Priorize sono, hidratação e recuperação ativa para restabelecer o equilíbrio homeostático.';
+        statusText = 'Descanso';
+        coachMsg = 'Sinais de cansaço acumulados. Priorize descanso, sono de qualidade e hidratação hoje.';
     }
 
     if (valRecScore) {
@@ -87,34 +116,39 @@ function updateIndices(data) {
     }
     if (recUpdateTime) {
         const now = new Date();
-        recUpdateTime.textContent = `Última sincronização: ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        recUpdateTime.textContent = `Última atualização: ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
     }
 
     // ── 2. BIOMETRIC DELTAS (HRV & RESTING HR) ──
-    // 7-day Rolling Baseline for HRV
-    const recentHrvEntries = data.slice(-8, -1).map(e => e.hrv).filter(v => v > 0);
+    const recentHrvEntries = data.slice(-8, -1).map(e => Number(e.hrv)).filter(v => v > 0);
     const avgPastHrv = recentHrvEntries.length
         ? Math.round(recentHrvEntries.reduce((a, b) => a + b, 0) / recentHrvEntries.length)
-        : 75;
-    const hrvDiff = Math.round(((hrv - avgPastHrv) / avgPastHrv) * 100);
-    const hrvDeltaText = `${hrvDiff >= 0 ? '+' : ''}${hrvDiff}% (${avgPastHrv}) ${hrvDiff >= 0 ? '↑' : '↓'}`;
+        : hrv;
+    const hrvDiff = avgPastHrv > 0 ? Math.round(((hrv - avgPastHrv) / avgPastHrv) * 100) : 0;
+    const hrvDeltaText = recentHrvEntries.length
+        ? `${hrvDiff >= 0 ? '+' : ''}${hrvDiff}% (média ${avgPastHrv}) ${hrvDiff >= 0 ? '↑' : '↓'}`
+        : '1º registro';
 
     const bioHrvVal = document.getElementById('bioHrvVal');
     const bioHrvDelta = document.getElementById('bioHrvDelta');
-    if (bioHrvVal) bioHrvVal.innerHTML = `${hrv} <span style="font-size:12px;font-weight:600;color:var(--text-tertiary)">ms</span>`;
+    if (bioHrvVal) bioHrvVal.innerHTML = `${hrv || '--'} <span style="font-size:12px;font-weight:600;color:var(--text-tertiary)">ms</span>`;
     if (bioHrvDelta) {
         bioHrvDelta.textContent = hrvDeltaText;
         bioHrvDelta.className = hrvDiff >= 0 ? 'bio-delta-up' : 'bio-delta-down';
     }
 
-    // 7-day Baseline for Resting HR
-    const avgPastRhr = 43;
-    const rhrDiff = Math.round(((rhr - avgPastRhr) / avgPastRhr) * 100);
-    const rhrDeltaText = `${rhrDiff >= 0 ? '+' : ''}${rhrDiff}% (${avgPastRhr}) ${rhrDiff <= 0 ? '↓' : '↑'}`;
+    const recentRhrEntries = data.slice(-8, -1).map(e => Number(e.rhr)).filter(v => v > 0);
+    const avgPastRhr = recentRhrEntries.length
+        ? Math.round(recentRhrEntries.reduce((a, b) => a + b, 0) / recentRhrEntries.length)
+        : rhr;
+    const rhrDiff = avgPastRhr > 0 ? Math.round(((rhr - avgPastRhr) / avgPastRhr) * 100) : 0;
+    const rhrDeltaText = recentRhrEntries.length
+        ? `${rhrDiff >= 0 ? '+' : ''}${rhrDiff}% (média ${avgPastRhr}) ${rhrDiff <= 0 ? '↓' : '↑'}`
+        : '1º registro';
 
     const bioRhrVal = document.getElementById('bioRhrVal');
     const bioRhrDelta = document.getElementById('bioRhrDelta');
-    if (bioRhrVal) bioRhrVal.innerHTML = `${rhr} <span style="font-size:12px;font-weight:600;color:var(--text-tertiary)">bpm</span>`;
+    if (bioRhrVal) bioRhrVal.innerHTML = `${rhr || '--'} <span style="font-size:12px;font-weight:600;color:var(--text-tertiary)">bpm</span>`;
     if (bioRhrDelta) {
         bioRhrDelta.textContent = rhrDeltaText;
         bioRhrDelta.className = rhrDiff <= 0 ? 'bio-delta-up' : 'bio-delta-down';
@@ -129,30 +163,30 @@ function updateIndices(data) {
 
     const targetExertionLabel = document.getElementById('targetExertionLabel');
     if (targetExertionLabel) {
-        targetExertionLabel.textContent = `Target Exertion Zone: ${targetMin.toString().replace('.', ',')} - ${targetMax.toString().replace('.', ',')}`;
+        targetExertionLabel.textContent = `Zona Ideal de Esforço: ${targetMin.toString().replace('.', ',')} - ${targetMax.toString().replace('.', ',')}`;
     }
 
     const valExertionScore = document.getElementById('valExertionScore');
     const gaugeCenterSub = document.getElementById('gaugeCenterSub');
     const exertionCoachingText = document.getElementById('exertionCoachingText');
 
-    let exCategory = 'Moderate';
+    let exCategory = 'Moderado';
     let exColor = '#ff9500';
     if (exertion < targetMin) {
-        exCategory = 'Light';
+        exCategory = 'Leve';
         exColor = '#32ade6';
     } else if (exertion <= targetMax) {
-        exCategory = 'Moderate';
+        exCategory = 'Moderado';
         exColor = '#ff9500';
     } else {
-        exCategory = 'Overreaching';
+        exCategory = 'Esforço Alto';
         exColor = '#ff3b30';
     }
 
     if (valExertionScore) valExertionScore.textContent = exertion.toString().replace('.', ',');
     if (gaugeCenterSub) gaugeCenterSub.textContent = exCategory;
     if (exertionCoachingText) {
-        exertionCoachingText.textContent = `Sua recuperação foi ${statusText} hoje e você está ${exertion <= targetMax ? 'dentro da sua Target Exertion Zone' : 'acima da zona recomendada'}. Tente manter o esforço abaixo de ${targetMax.toString().replace('.', ',')} para regenerar completamente amanhã.`;
+        exertionCoachingText.textContent = `Sua recuperação hoje está ${statusText} e seu esforço está ${exertion <= targetMax ? 'dentro da zona recomendada' : 'acima do ideal'}. Tente manter o esforço abaixo de ${targetMax.toString().replace('.', ',')} para descansar bem até amanhã.`;
     }
 
     // Update Circular Gauge SVG Progress
@@ -218,6 +252,12 @@ function renderDailyRecoveryBars(data) {
     const avgLabel = document.getElementById('recWeeklyAvg');
     if (!container) return;
 
+    if (!data || !data.length) {
+        container.innerHTML = '<div style="width:100%;text-align:center;color:var(--text-tertiary);font-size:12px;padding:24px 0">Sem registros ainda</div>';
+        if (avgLabel) avgLabel.textContent = '--%';
+        return;
+    }
+
     const last7 = data.slice(-7);
     const dayNames = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB'];
 
@@ -263,6 +303,12 @@ function renderDailyExertionBars(data) {
     const container = document.getElementById('exertionDailyBars');
     const avgLabel = document.getElementById('exertionWeeklyAvg');
     if (!container) return;
+
+    if (!data || !data.length) {
+        container.innerHTML = '<div style="width:100%;text-align:center;color:var(--text-tertiary);font-size:12px;padding:24px 0">Sem registros ainda</div>';
+        if (avgLabel) avgLabel.textContent = '--';
+        return;
+    }
 
     const last7 = data.slice(-7);
     const dayNames = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB'];
