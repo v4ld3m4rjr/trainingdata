@@ -186,9 +186,9 @@ function renderNeuroAIAnalysis(dateStr) {
                 <div>
                     <div style="display:flex;align-items:center;gap:8px">
                         <span style="font-size:24px">🧠</span>
-                        <h2 style="font-size:20px;font-weight:800;letter-spacing:-0.4px">Avaliação Neurofisiológica (IA)</h2>
+                        <h2 style="font-size:20px;font-weight:800;letter-spacing:-0.4px">Avaliação do Seu Corpo (IA)</h2>
                     </div>
-                    <p style="font-size:12.5px;color:#aeaeb2;margin-top:2px">Diagnóstico autônomo, modulação vagal e resposta ao estresse atlético</p>
+                    <p style="font-size:12.5px;color:#aeaeb2;margin-top:2px">Entenda de forma simples como seu corpo, sono e energia estão respondendo aos treinos</p>
                 </div>
                 <div style="display:flex;align-items:center;gap:8px">
                     <button type="button" class="btn-tool" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.15)" onclick="copyNeuroReport()" title="Copiar Laudo da IA">
@@ -240,44 +240,44 @@ function renderNeuroAIAnalysis(dateStr) {
             </p>
         </div>
 
-        <!-- 2. Balanço do Sistema Nervoso Autônomo (Simpático vs Parassimpático) -->
+        <!-- 2. Equilíbrio entre Estresse e Descanso -->
         <div class="card" style="margin-bottom:14px;padding:18px">
             <div class="card-header" style="margin-bottom:12px">
-                <div class="card-title">⚖️ 1. Balanço Simpato-Vagal (SNA)</div>
-                <span class="card-badge" style="background:var(--blue-light);color:var(--blue);font-weight:700;font-size:11px">Autonômico</span>
+                <div class="card-title">⚖️ 1. Equilíbrio entre Estresse e Descanso</div>
+                <span class="card-badge" style="background:var(--blue-light);color:var(--blue);font-weight:700;font-size:11px">Recuperação</span>
             </div>
 
             <!-- Autonomic Gauge Slider -->
             <div style="margin:14px 0 10px">
                 <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-bottom:6px">
-                    <span style="color:#ff3b30">⚡ Simpático: ${m.sympatheticPct}%</span>
-                    <span style="color:#34c759">🌿 Parassimpático: ${m.parasympatheticPct}%</span>
+                    <span style="color:#ff3b30">⚡ Alerta / Estresse: ${m.sympatheticPct}%</span>
+                    <span style="color:#34c759">🌿 Descanso / Recuperação: ${m.parasympatheticPct}%</span>
                 </div>
                 <div style="height:12px;width:100%;background:linear-gradient(90deg, #ff3b30 0%, #ff9500 35%, #007aff 55%, #34c759 100%);border-radius:6px;position:relative;overflow:hidden">
                     <div style="position:absolute;top:0;bottom:0;left:${m.sympatheticPct}%;width:4px;background:#ffffff;box-shadow:0 0 6px rgba(0,0,0,0.5);transform:translateX(-50%)"></div>
                 </div>
                 <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-tertiary);margin-top:4px">
-                    <span>Estresse / Ação (Fight or Flight)</span>
-                    <span>Recuperação / Repouso (Rest & Digest)</span>
+                    <span>Corpo acelerado / cansado</span>
+                    <span>Corpo relaxado / recuperado</span>
                 </div>
             </div>
 
             <!-- Key Autonomic Biomarkers -->
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px">
                 <div style="background:var(--bg-system);padding:10px;border-radius:10px;text-align:center">
-                    <div style="font-size:10.5px;font-weight:700;color:var(--text-tertiary)">HRV rMSSD</div>
+                    <div style="font-size:10.5px;font-weight:700;color:var(--text-tertiary)">HRV (Recuperação)</div>
                     <div style="font-size:17px;font-weight:900;color:var(--indigo);margin-top:2px">${m.hrvCurrent} <span style="font-size:10px">ms</span></div>
                     <div style="font-size:10px;font-weight:700;color:${m.hrvDeltaPct >= 0 ? 'var(--green)' : 'var(--orange)'}">
                         ${m.hrvDeltaPct >= 0 ? '+' : ''}${m.hrvDeltaPct}% vs 7d
                     </div>
                 </div>
                 <div style="background:var(--bg-system);padding:10px;border-radius:10px;text-align:center">
-                    <div style="font-size:10.5px;font-weight:700;color:var(--text-tertiary)">Z-Score Autonômico</div>
-                    <div style="font-size:17px;font-weight:900;color:var(--text-primary);margin-top:2px">${m.hrvZScore >= 0 ? '+' : ''}${m.hrvZScore}</div>
-                    <div style="font-size:10px;color:var(--text-secondary)">Linha de base</div>
+                    <div style="font-size:10.5px;font-weight:700;color:var(--text-tertiary)">Sua Média</div>
+                    <div style="font-size:17px;font-weight:900;color:var(--text-primary);margin-top:2px">${m.hrvMean7} <span style="font-size:10px">ms</span></div>
+                    <div style="font-size:10px;color:var(--text-secondary)">Últimos 7 dias</div>
                 </div>
                 <div style="background:var(--bg-system);padding:10px;border-radius:10px;text-align:center">
-                    <div style="font-size:10.5px;font-weight:700;color:var(--text-tertiary)">FC Repouso (RHR)</div>
+                    <div style="font-size:10.5px;font-weight:700;color:var(--text-tertiary)">FC em Repouso</div>
                     <div style="font-size:17px;font-weight:900;color:var(--blue);margin-top:2px">${m.rhrCurrent} <span style="font-size:10px">bpm</span></div>
                     <div style="font-size:10px;font-weight:700;color:${m.rhrDelta <= 0 ? 'var(--green)' : 'var(--orange)'}">
                         ${m.rhrDelta > 0 ? '+' : ''}${m.rhrDelta} bpm
@@ -290,31 +290,31 @@ function renderNeuroAIAnalysis(dateStr) {
             </div>
         </div>
 
-        <!-- 3. Análise da Fadiga Central vs. Periférica & Eixo HPA -->
+        <!-- 3. Cansaço Mental vs. Dor Muscular -->
         <div class="card" style="margin-bottom:14px;padding:18px">
             <div class="card-header" style="margin-bottom:12px">
-                <div class="card-title">⚡ 2. Fadiga Central vs. Periférica & Eixo HPA</div>
-                <span class="card-badge" style="background:var(--purple);color:#fff;font-weight:700;font-size:11px">Neuromuscular</span>
+                <div class="card-title">⚡ 2. Cansaço Mental vs. Dor Muscular</div>
+                <span class="card-badge" style="background:var(--purple);color:#fff;font-weight:700;font-size:11px">Corpo & Mente</span>
             </div>
 
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
                 <div style="border:1px solid var(--border);padding:12px;border-radius:12px;background:var(--bg-card)">
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-                        <span style="font-size:12px;font-weight:700;color:var(--indigo)">🧠 Fadiga Central (SNC)</span>
+                        <span style="font-size:12px;font-weight:700;color:var(--indigo)">🧠 Cansaço Mental / Sono</span>
                         <span style="font-size:14px;font-weight:900;color:${m.fadigaCentral > 5 ? 'var(--orange)' : 'var(--green)'}">${m.fadigaCentral}/10</span>
                     </div>
                     <div style="font-size:11px;color:var(--text-secondary);line-height:1.4">
-                        Reflete excitabilidade cortical, motivação dopaminérgica, qualidade do sono e sobrecarga do eixo hipotálamo-adrenal.
+                        Mostra seu nível de energia mental, disposição, estresse e qualidade do sono.
                     </div>
                 </div>
 
                 <div style="border:1px solid var(--border);padding:12px;border-radius:12px;background:var(--bg-card)">
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-                        <span style="font-size:12px;font-weight:700;color:var(--orange)">💪 Fadiga Periférica (DOMS)</span>
+                        <span style="font-size:12px;font-weight:700;color:var(--orange)">💪 Dor / Cansaço Muscular</span>
                         <span style="font-size:14px;font-weight:900;color:${m.fadigaPeriferica > 4 ? 'var(--orange)' : 'var(--green)'}">${m.fadigaPeriferica}/10</span>
                     </div>
                     <div style="font-size:11px;color:var(--text-secondary);line-height:1.4">
-                        Reflete microlesão de sarcolema, fadiga muscular metabólica, dor muscular tardia e sensibilidade nos fusos musculares.
+                        Mostra o quanto os músculos ficaram doloridos ou pesados após os últimos treinos.
                     </div>
                 </div>
             </div>
@@ -328,33 +328,33 @@ function renderNeuroAIAnalysis(dateStr) {
             </div>
         </div>
 
-        <!-- 4. Carga Alostática, Monotonia e Estresse do Treinamento -->
+        <!-- 4. Equilíbrio dos Treinos & Repetição -->
         <div class="card" style="margin-bottom:14px;padding:18px">
             <div class="card-header" style="margin-bottom:12px">
-                <div class="card-title">📊 3. Carga Alostática & Monotonia (Foster/Coggan)</div>
-                <span class="card-badge" style="background:var(--teal);color:#fff;font-weight:700;font-size:11px">Banister / Coggan</span>
+                <div class="card-title">📊 3. Equilíbrio dos Treinos & Repetição</div>
+                <span class="card-badge" style="background:var(--teal);color:#fff;font-weight:700;font-size:11px">Resumo Semanal</span>
             </div>
 
             <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px">
                 <div style="background:var(--bg-system);padding:8px 6px;border-radius:10px;text-align:center">
-                    <div style="font-size:10px;font-weight:700;color:var(--text-tertiary)">ATL (7d)</div>
+                    <div style="font-size:10px;font-weight:700;color:var(--text-tertiary)">Cansaço (7d)</div>
                     <div style="font-size:15px;font-weight:900;color:var(--orange)">${m.atl}</div>
-                    <div style="font-size:9.5px;color:var(--text-secondary)">Fadiga</div>
+                    <div style="font-size:9.5px;color:var(--text-secondary)">Última semana</div>
                 </div>
                 <div style="background:var(--bg-system);padding:8px 6px;border-radius:10px;text-align:center">
-                    <div style="font-size:10px;font-weight:700;color:var(--text-tertiary)">CTL (42d)</div>
+                    <div style="font-size:10px;font-weight:700;color:var(--text-tertiary)">Condic. (42d)</div>
                     <div style="font-size:15px;font-weight:900;color:var(--blue)">${m.ctl}</div>
-                    <div style="font-size:9.5px;color:var(--text-secondary)">Fitness</div>
+                    <div style="font-size:9.5px;color:var(--text-secondary)">Base física</div>
                 </div>
                 <div style="background:var(--bg-system);padding:8px 6px;border-radius:10px;text-align:center">
-                    <div style="font-size:10px;font-weight:700;color:var(--text-tertiary)">TSB</div>
+                    <div style="font-size:10px;font-weight:700;color:var(--text-tertiary)">Saldo</div>
                     <div style="font-size:15px;font-weight:900;color:${m.tsb >= 0 ? 'var(--green)' : 'var(--red)'}">${m.tsb > 0 ? '+' : ''}${m.tsb}</div>
-                    <div style="font-size:9.5px;color:var(--text-secondary)">Balanço</div>
+                    <div style="font-size:9.5px;color:var(--text-secondary)">Energia</div>
                 </div>
                 <div style="background:var(--bg-system);padding:8px 6px;border-radius:10px;text-align:center">
-                    <div style="font-size:10px;font-weight:700;color:var(--text-tertiary)">Monotonia</div>
+                    <div style="font-size:10px;font-weight:700;color:var(--text-tertiary)">Repetição</div>
                     <div style="font-size:15px;font-weight:900;color:${m.monotonia > 1.8 ? 'var(--red)' : m.monotonia > 1.4 ? 'var(--orange)' : 'var(--green)'}">${m.monotonia}</div>
-                    <div style="font-size:9.5px;color:var(--text-secondary)">Foster</div>
+                    <div style="font-size:9.5px;color:var(--text-secondary)">Variação</div>
                 </div>
             </div>
 
@@ -363,30 +363,30 @@ function renderNeuroAIAnalysis(dateStr) {
             </div>
         </div>
 
-        <!-- 5. Prescrição e Conduta Neurofisiológica para Hoje -->
+        <!-- 5. O Que Fazer Hoje (Recomendação) -->
         <div class="card" style="margin-bottom:14px;padding:18px;background:linear-gradient(135deg, rgba(52,199,89,0.06) 0%, rgba(0,122,255,0.06) 100%);border:1px solid rgba(52,199,89,0.25)">
             <div class="card-header" style="margin-bottom:12px">
-                <div class="card-title">🎯 4. Prescrição Neurofuncional para Hoje</div>
-                <span class="card-badge" style="background:var(--green);color:#fff;font-weight:700;font-size:11px">Conduta Clínica</span>
+                <div class="card-title">🎯 4. O Que Fazer Hoje (Recomendação)</div>
+                <span class="card-badge" style="background:var(--green);color:#fff;font-weight:700;font-size:11px">Orientação</span>
             </div>
 
             <div style="font-size:13.5px;line-height:1.6;color:var(--text-primary)">
                 ${diagPrescription}
             </div>
 
-            <!-- Interativo: Exercício Guiado de Coerência Cardíaca (Reset Vagal) -->
+            <!-- Interativo: Exercício Guiado de Respiração -->
             <div style="margin-top:16px;background:#ffffff;border:1px solid var(--border);padding:14px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,0.04)">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
                     <div style="display:flex;align-items:center;gap:6px">
                         <span style="font-size:18px">🫁</span>
-                        <strong style="font-size:13.5px;color:var(--text-primary)">Protocolo de Reset Vagal (Coerência Cardíaca)</strong>
+                        <strong style="font-size:13.5px;color:var(--text-primary)">Exercício de Respiração para Relaxar</strong>
                     </div>
                     <button type="button" id="btnBreatheToggle" class="btn-pill-small" onclick="toggleVagalBreathing()">
                         Iniciar (5 min)
                     </button>
                 </div>
                 <p style="font-size:12px;color:var(--text-secondary);margin-bottom:10px">
-                    Ciclo 4-7-8 (ou 6 respirações/minuto) ativa o reflexo barorreceptor e aumenta imediatamente a amplitude do HRV.
+                    Respirar devagar por alguns minutos ajuda a acalmar os batimentos e acelerar a recuperação do corpo.
                 </p>
 
                 <!-- Breathing Animation Container (Initially Collapsed) -->
@@ -403,24 +403,24 @@ function renderNeuroAIAnalysis(dateStr) {
         <!-- 6. Assistente Interativo de IA (Perguntas Rápidas & Chat) -->
         <div class="card" style="margin-bottom:30px;padding:18px">
             <div class="card-header" style="margin-bottom:12px">
-                <div class="card-title">💬 5. Consultar a IA Neurofisiológica</div>
+                <div class="card-title">💬 5. Pergunte para a IA</div>
                 <span class="card-badge" style="background:var(--indigo);color:#fff;font-weight:700;font-size:11px">Interativo</span>
             </div>
-            <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:12px">Clique em uma pergunta rápida ou digite abaixo para receber a resposta clínica da IA:</p>
+            <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:12px">Clique em uma pergunta rápida ou escreva sua dúvida abaixo:</p>
 
             <!-- Quick Question Chips -->
             <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">
-                <button type="button" class="neuro-chip" onclick="askNeuroAI('Qual a melhor sessão de treino para o meu sistema nervoso hoje?')">
+                <button type="button" class="neuro-chip" onclick="askNeuroAI('Qual o melhor treino para mim hoje?')">
                     🏋️ Melhor treino para hoje?
                 </button>
-                <button type="button" class="neuro-chip" onclick="askNeuroAI('Como meu sono da última noite impactou meu cortisol e HRV?')">
+                <button type="button" class="neuro-chip" onclick="askNeuroAI('Como meu sono afetou minha recuperação?')">
                     🌙 Impacto do meu sono?
                 </button>
-                <button type="button" class="neuro-chip" onclick="askNeuroAI('Existe sinal de sobrecarga simpática ou risco de overreaching?')">
-                    ⚠️ Risco de overreaching?
+                <button type="button" class="neuro-chip" onclick="askNeuroAI('Estou correndo risco de exagerar nos treinos?')">
+                    ⚠️ Risco de exagerar?
                 </button>
-                <button type="button" class="neuro-chip" onclick="askNeuroAI('Quais condutas aceleram minha recuperação nas próximas 24h?')">
-                    ⚡ Acelerar recuperação?
+                <button type="button" class="neuro-chip" onclick="askNeuroAI('O que posso fazer para me recuperar mais rápido hoje?')">
+                    ⚡ Recuperar mais rápido?
                 </button>
             </div>
 
@@ -536,37 +536,37 @@ function submitNeuroAIQuestion() {
     if (!metrics) return;
 
     outBox.style.display = 'block';
-    outText.innerHTML = '<span style="color:var(--text-tertiary)">Processando resposta clínica neurofisiológica...</span>';
+    outText.innerHTML = '<span style="color:var(--text-tertiary)">Analisando seus dados...</span>';
 
     setTimeout(() => {
         let answer = '';
         const qLower = q.toLowerCase();
 
         if (qLower.includes('treino') || qLower.includes('sessão') || qLower.includes('fazer hoje')) {
-            answer = `Com base no seu <strong>Escore Neurofisiológico de ${metrics.neuroScore}/100</strong> e Balanço Autonômico (Parassimpático ${metrics.parasympatheticPct}% / Simpático ${metrics.sympatheticPct}%):<br><br>
+            answer = `Com base na sua <strong>Nota Geral de ${metrics.neuroScore}/100</strong> e no seu nível de descanso (${metrics.parasympatheticPct}%):<br><br>
             ${metrics.neuroScore >= 70 
-                ? '• <strong>Recomendação:</strong> Você está liberado para treino de alta intensidade ou força máxima. Seu tônus vagal e HRV (' + metrics.hrvCurrent + 'ms) indicam que seu sistema neuromuscular tem alta prontidão para recrutar unidades motoras tipo II.' 
+                ? '• <strong>Recomendação:</strong> Você está liberado para treino forte ou mais intenso. Seu HRV (' + metrics.hrvCurrent + 'ms) mostra que seu corpo está bem descansado.' 
                 : metrics.neuroScore >= 45 
-                ? '• <strong>Recomendação:</strong> Treino moderado (PSE 5-6). Mantenha o foco em técnica e volume controlado. Evite falha concêntrica extrema hoje para não drenar o pool de neurotransmissores.' 
-                : '• <strong>Recomendação:</strong> Priorize regeneração ativa ou descanso total. Seu SNC apresenta sinais claros de fadiga central. Um treino pesado hoje prejudicaria suas adaptações crônicas.'}`;
+                ? '• <strong>Recomendação:</strong> Treino moderado (esforço 5 a 6). Mantenha um ritmo controlado e evite ir até a exaustão hoje.' 
+                : '• <strong>Recomendação:</strong> Prefira descanso ou uma atividade bem leve (alongamento ou caminhada). Seu corpo está cansado e precisa se recuperar.'}`;
         } else if (qLower.includes('sono') || qLower.includes('cortisol') || qLower.includes('noite')) {
-            answer = `Na sua última avaliação, a pontuação de qualidade de sono foi <strong>${metrics.sonoVal}/10</strong> com HRV matinal de <strong>${metrics.hrvCurrent}ms</strong>.<br><br>
-            • O sono de ondas lentas (SWS) é o principal modulador da secreção de GH e clearance de metabólitos neurais pelo sistema glinfático cerebral.<br>
-            • Como seu desvio de HRV foi de <strong>${metrics.hrvDeltaPct}%</strong>, ${metrics.hrvDeltaPct >= 0 ? 'sua arquitetura de sono foi suficiente para resetar o estresse adrenérgico.' : 'houve certa ativação simpática residual noturna. Sugiro desligar telas 45 minutos antes de dormir e praticar o protocolo de respiração vagal.'}`;
-        } else if (qLower.includes('overreaching') || qLower.includes('overtraining') || qLower.includes('risco') || qLower.includes('lesão')) {
-            answer = `Analisando seus índices de carga alostática:<br><br>
-            • <strong>Monotonia (Foster):</strong> ${metrics.monotonia} ${metrics.monotonia > 1.8 ? '(ALTO RISCO - cargas muito repetitivas)' : '(Zona segura)'}<br>
-            • <strong>TSB (Balanço de Estresse):</strong> ${metrics.tsb > 0 ? '+' : ''}${metrics.tsb}<br>
-            • <strong>Fadiga Central:</strong> ${metrics.fadigaCentral}/10 vs Fadiga Periférica: ${metrics.fadigaPeriferica}/10<br><br>
+            answer = `Na sua última avaliação, a nota do seu sono foi <strong>${metrics.sonoVal}/10</strong> e seu HRV ao acordar foi de <strong>${metrics.hrvCurrent}ms</strong>.<br><br>
+            • Dormir bem é o que mais ajuda o corpo a reparar os músculos e repor a energia para o dia seguinte.<br>
+            • Como seu HRV variou <strong>${metrics.hrvDeltaPct}%</strong> em relação à sua média, ${metrics.hrvDeltaPct >= 0 ? 'seu sono foi suficiente para recuperar bem o corpo.' : 'seu corpo ainda está um pouco acelerado. Tente desligar telas 45 min antes de dormir e fazer o exercício de respiração.'}`;
+        } else if (qLower.includes('exagerar') || qLower.includes('overreaching') || qLower.includes('overtraining') || qLower.includes('risco') || qLower.includes('lesão')) {
+            answer = `Analisando o equilíbrio dos seus treinos:<br><br>
+            • <strong>Repetição dos Treinos:</strong> ${metrics.monotonia} ${metrics.monotonia > 1.8 ? '(ATENÇÃO - treinos muito parecidos nos últimos dias)' : '(Boa variação)'}<br>
+            • <strong>Saldo de Energia:</strong> ${metrics.tsb > 0 ? '+' : ''}${metrics.tsb}<br>
+            • <strong>Cansaço Mental:</strong> ${metrics.fadigaCentral}/10 | <strong>Dor Muscular:</strong> ${metrics.fadigaPeriferica}/10<br><br>
             ${metrics.monotonia > 1.8 || metrics.tsb < -25 
-                ? '⚠️ <strong>Atenção:</strong> Há sinalização de estresse cumulativo. Para evitar overreaching não-funcional, faça pelo menos um dia de descarregamento neural nos próximos 3 dias.' 
-                : '✅ <strong>Risco Controlado:</strong> Sua curva de fadiga está dentro da tolerância fisiológica, sem evidências de overtraining instalado.'}`;
+                ? '⚠️ <strong>Atenção:</strong> Há sinais de cansaço acumulado. Inclua pelo menos um dia bem leve ou de descanso nos próximos 3 dias.' 
+                : '✅ <strong>Tudo sob controle:</strong> Seu ritmo de treino está saudável, sem sinais de exagero.'}`;
         } else {
-            answer = `Análise neurofisiológica integrada para: "<em>${q}</em>"<br><br>
-            • <strong>Status Atual:</strong> ${metrics.quadrantTitle}.<br>
-            • <strong>Tônus Vagal (rMSSD):</strong> ${metrics.hrvCurrent}ms (Z-Score ${metrics.hrvZScore >= 0 ? '+' : ''}${metrics.hrvZScore}).<br>
-            • <strong>Prontidão:</strong> ${metrics.prontidao}% | <strong>Recuperação:</strong> ${metrics.recuperacao}%.<br><br>
-            <strong>Conduta Recomendada:</strong> Mantenha hidratação eletrolítica equilibrada, respeite a percepção de esforço guiada pelo seu balanço simpato-vagal (${metrics.sympatheticPct}%/${metrics.parasympatheticPct}%) e aproveite a janela de recuperação para consolidar adaptações.`;
+            answer = `Resumo para a sua pergunta: "<em>${q}</em>"<br><br>
+            • <strong>Estado Atual:</strong> ${metrics.quadrantTitle}.<br>
+            • <strong>HRV:</strong> ${metrics.hrvCurrent}ms (média de 7 dias: ${metrics.hrvMean7}ms).<br>
+            • <strong>Disposição:</strong> ${metrics.prontidao}% | <strong>Recuperação:</strong> ${metrics.recuperacao}%.<br><br>
+            <strong>Dica prática:</strong> Hidrate-se bem, respeite o esforço recomendado para hoje e priorize uma boa noite de sono.`;
         }
 
         outText.innerHTML = answer;

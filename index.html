@@ -390,8 +390,8 @@
                         <div class="bio-pill">
                             <div class="bio-icon">🔁</div>
                             <div>
-                                <div class="bio-val-main" id="valMono">1.12</div>
-                                <div class="bio-sub-label">Índice Monotonia</div>
+                                <div class="bio-val-main" id="valMono">--</div>
+                                <div class="bio-sub-label">Repetição dos Treinos</div>
                             </div>
                         </div>
                     </div>
@@ -411,9 +411,9 @@
 
             <!-- Top Trends Header (iOS Style with Switch) -->
             <div class="trends-top-header">
-                <h1 class="top-large-title">Trends</h1>
+                <h1 class="top-large-title">Gráficos</h1>
                 <div class="ios-switch-wrap">
-                    <span class="ios-switch-label" id="periodToggleLabel">30 Day</span>
+                    <span class="ios-switch-label" id="periodToggleLabel">30 Dias</span>
                     <label class="ios-toggle">
                         <input type="checkbox" id="periodSwitch" onchange="togglePeriodSwitch(this)">
                         <span class="ios-toggle-slider"></span>
@@ -424,7 +424,7 @@
             <!-- 1. Recovery vs. Exertion Dual Chart Card -->
             <div class="card">
                 <div class="card-header">
-                    <div class="card-title">Recovery vs. Exertion</div>
+                    <div class="card-title">Recuperação x Esforço</div>
                 </div>
 
                 <!-- Interactive Chart Canvas -->
@@ -434,9 +434,9 @@
 
                 <!-- Balanced Status & Clinical Advice -->
                 <div class="trend-status-banner">
-                    <div class="trend-status-tag" id="trendStatusTag">Balanced</div>
+                    <div class="trend-status-tag" id="trendStatusTag">Equilibrado</div>
                     <div class="trend-status-desc" id="trendStatusDesc">
-                        Good job listening to your body and planning your training accordingly.
+                        Bom trabalho! Você está equilibrando bem seus treinos e seu descanso.
                     </div>
                 </div>
             </div>
@@ -446,28 +446,28 @@
                 <div class="card-header">
                     <div style="display:flex;align-items:center;gap:6px">
                         <span style="font-size:16px">📅</span>
-                        <div class="card-title">Recovery</div>
+                        <div class="card-title">Resumo da Recuperação</div>
                     </div>
                 </div>
                 <div class="trend-metrics-summary">
                     <div class="trend-metric-item">
-                        <div class="trend-metric-title">Most Recent</div>
-                        <div class="trend-metric-num" id="trendMostRecentRec">49%</div>
+                        <div class="trend-metric-title">Mais Recente</div>
+                        <div class="trend-metric-num" id="trendMostRecentRec">--%</div>
                     </div>
                     <div class="trend-metric-item">
-                        <div class="trend-metric-title">Average</div>
-                        <div class="trend-metric-num" id="trendAvgRec">56%</div>
+                        <div class="trend-metric-title">Média</div>
+                        <div class="trend-metric-num" id="trendAvgRec">--%</div>
                     </div>
                     <div class="trend-metric-item">
                         <div class="trend-metric-title">HRV Médio</div>
-                        <div class="trend-metric-num" id="trendAvgHrv" style="color:var(--cyan)">64 ms</div>
+                        <div class="trend-metric-num" id="trendAvgHrv" style="color:var(--cyan)">-- ms</div>
                     </div>
                 </div>
             </div>
 
             <!-- 3. All Variables Filter Chips -->
             <div class="card">
-                <div class="card-title" style="margin-bottom:12px;font-size:14px">Filtrar Variáveis Fisiológicas</div>
+                <div class="card-title" style="margin-bottom:12px;font-size:14px">Escolher o que ver no gráfico</div>
                 <div class="var-chips" id="varChips"></div>
             </div>
 
@@ -690,19 +690,19 @@
                             <div style="font-size:10px;color:#8e8e93">Esforço × Min</div>
                         </div>
                         <div style="background:rgba(255,255,255,0.06);padding:10px 6px;border-radius:10px">
-                            <div style="font-size:11px;color:#aeaeb2;margin-bottom:2px">TSS (Coggan)</div>
+                            <div style="font-size:11px;color:#aeaeb2;margin-bottom:2px">Estresse do Treino</div>
                             <div id="prevTss" style="font-size:20px;font-weight:900;color:#7c3aed">230.4</div>
-                            <div style="font-size:10px;color:#8e8e93">Estresse</div>
+                            <div style="font-size:10px;color:#8e8e93">Esforço total</div>
                         </div>
                         <div style="background:rgba(255,255,255,0.06);padding:10px 6px;border-radius:10px">
-                            <div style="font-size:11px;color:#aeaeb2;margin-bottom:2px">Prontidão</div>
+                            <div style="font-size:11px;color:#aeaeb2;margin-bottom:2px">Disposição</div>
                             <div id="prevProntidao" style="font-size:20px;font-weight:900;color:#34c759">82%</div>
-                            <div style="font-size:10px;color:#8e8e93">Score Diário</div>
+                            <div style="font-size:10px;color:#8e8e93">Nota de Hoje</div>
                         </div>
                     </div>
 
                     <div id="prevRecommendation" style="font-size:12.5px;line-height:1.45;color:#e5e5ea;background:rgba(255,255,255,0.04);padding:8px 12px;border-radius:8px">
-                        Prontidão excelente e recuperação adequada. O organismo está apto para suportar cargas elevadas ou trabalho de potência.
+                        Você está bem descansado e pronto para treinar com boa energia hoje.
                     </div>
                 </div>
 
@@ -755,19 +755,19 @@
                             <tr>
                                 <th style="min-width:95px">Data</th>
                                 <th style="min-width:50px">Dia</th>
-                                <th style="min-width:120px">Sono & Score</th>
+                                <th style="min-width:120px">Sono</th>
                                 <th style="min-width:75px">HRV</th>
-                                <th style="min-width:55px">PSR</th>
+                                <th style="min-width:75px">Recup.</th>
                                 <th style="min-width:105px">Dor (M/M/N)</th>
                                 <th style="min-width:140px">Treino / Min</th>
-                                <th style="min-width:70px">PSE</th>
-                                <th style="min-width:75px">TRIMP</th>
-                                <th style="min-width:75px">TSS</th>
-                                <th style="min-width:65px">ATL</th>
-                                <th style="min-width:65px">CTL</th>
-                                <th style="min-width:70px">TSB</th>
-                                <th style="min-width:80px">Monotonia</th>
-                                <th style="min-width:85px">Prontidão</th>
+                                <th style="min-width:70px">Esforço</th>
+                                <th style="min-width:75px">Carga</th>
+                                <th style="min-width:75px">Estresse</th>
+                                <th style="min-width:75px">Cansaço 7d</th>
+                                <th style="min-width:75px">Condic. 42d</th>
+                                <th style="min-width:70px">Saldo</th>
+                                <th style="min-width:80px">Repetição</th>
+                                <th style="min-width:85px">Disposição</th>
                                 <th style="min-width:90px;text-align:center">Ações</th>
                             </tr>
                         </thead>

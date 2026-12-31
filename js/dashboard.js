@@ -369,38 +369,38 @@ function runAIAnalysis() {
 
     let html = '';
 
-    // BLOCO 1: ADAPTAÇÕES DO TREINAMENTO
+    // BLOCO 1: EVOLUÇÃO DO CONDICIONAMENTO
     html += '<div class="ai-block b1">';
-    html += '<div class="ai-block-title" style="color:var(--indigo)">🧠 Bloco 1: Adaptações do Treinamento</div>';
+    html += '<div class="ai-block-title" style="color:var(--indigo)">💪 Bloco 1: Seu Condicionamento</div>';
     html += '<div class="ai-block-text">';
     if (ctl >= 40) {
-        html += `Com uma carga crônica acumulada (CTL ${ctl}), o sistema neuromuscular apresenta consolidação de vias motoras e maior sincronização de disparos de motoneurônios alfa. Ocorreu aumento no recrutamento de unidades motoras e biogênese mitocondrial otimizada.`;
+        html += `Com um bom ritmo acumulado (${ctl} pontos), seu corpo já está bem adaptado aos treinos, com boa força e resistência para manter a evolução.`;
     } else {
-        html += `A carga crônica atual (CTL ${ctl}) indica fase inicial de sinalização adaptativa. O estresse induziu transcrição de fatores miogênicos (mTOR / PGC-1α), estimulando adaptação miofibrilar progressiva.`;
+        html += `Seu condicionamento atual (${ctl} pontos) está em fase de construção. Aos poucos, seu corpo vai ganhando mais resistência com a regularidade dos treinos.`;
     }
     html += '</div></div>';
 
-    // BLOCO 2: ADAPTAÇÕES NOS PROCESSOS DE FADIGA
+    // BLOCO 2: CANSAÇO E RECUPERAÇÃO
     html += '<div class="ai-block b2">';
-    html += '<div class="ai-block-title" style="color:var(--teal)">⚡ Bloco 2: Modulação Autonômica & Fadiga</div>';
+    html += '<div class="ai-block-title" style="color:var(--teal)">⚡ Bloco 2: Cansaço e Descanso</div>';
     html += '<div class="ai-block-text">';
     if (rec >= 65 && hooper < 15) {
-        html += `Fadiga central e periférica sob controle (Hooper ${hooper}/28, Dor ${dor}/10). A modulação autonômica ${hrv ? '(HRV ' + hrv + 'ms)' : ''} demonstra predomínio vagal parassimpático e rápida recuperação homeostática.`;
+        html += `Cansaço e dores sob controle (Dor ${dor}/10). Seu sono e seus batimentos ${hrv ? '(HRV ' + hrv + 'ms)' : ''} mostram que o corpo se recuperou bem.`;
     } else {
-        html += `Fadiga fisiológica presente (Hooper ${hooper}/28, Dor ${dor}/10). A sinalização nociceptiva e a queda temporária de HRV (${hrv}ms) requerem priorização do sono (${sonoH}h) para restauração do sistema nervoso.`;
+        html += `Há sinais de cansaço ou dor no corpo (Dor ${dor}/10). Caprichar no sono (${sonoH}h) e reduzir o ritmo ajuda seu corpo a se recuperar melhor.`;
     }
     html += '</div></div>';
 
-    // BLOCO 3: ADAPTAÇÕES PARA O PRÓXIMO CICLO
+    // BLOCO 3: O QUE FAZER A SEGUIR
     html += '<div class="ai-block b3">';
-    html += '<div class="ai-block-title" style="color:var(--green)">🎯 Bloco 3: Diretriz para o Próximo Ciclo</div>';
+    html += '<div class="ai-block-title" style="color:var(--green)">🎯 Bloco 3: Sugestão para Hoje</div>';
     html += '<div class="ai-block-text">';
     if (pront >= 65 && tsb >= -15) {
-        html += `<strong>Diretriz: Alta Intensidade / Supercompensação.</strong> Prontidão (${pront}/100) favorável. A janela de desempenho está aberta para ganho de potência.`;
+        html += `<strong>Treino Forte Liberado:</strong> Sua disposição está ótima (${pront}%). Bom momento para treinar com mais intensidade.`;
     } else if (pront >= 45) {
-        html += `<strong>Diretriz: Carga Moderada / Manutenção.</strong> Prontidão moderada (${pront}/100). Recomenda-se manter treinos em intensidade controlada.`;
+        html += `<strong>Treino Moderado:</strong> Disposição média (${pront}%). Mantenha um ritmo controlado, sem exagerar até a exaustão.`;
     } else {
-        html += `<strong>Diretriz: Regeneração Ativa / Deload.</strong> Prontidão deprimida (${pront}/100). Recomenda-se descanso ou sessão regenerativa por 24-48h.`;
+        html += `<strong>Dia de Descanso ou Treino Leve:</strong> Disposição baixa (${pront}%). Prefira caminhada leve, alongamento ou repouso.`;
     }
     html += '</div></div>';
 
@@ -414,21 +414,21 @@ function openHelpModal(type) {
     const title = document.getElementById('helpModalTitle');
     const body = document.getElementById('helpModalBody');
     if (type === 'recovery') {
-        title.textContent = 'Sobre a Recuperação & HRV';
+        title.textContent = 'Como funciona a Recuperação';
         body.innerHTML = `
-            <p style="margin-bottom:12px">A pontuação de <strong>Recuperação</strong> sintetiza o tônus vagal (HRV rMSSD), a frequência cardíaca de repouso (RHR), as horas e qualidade de sono e os índices subjetivos de fadiga e dor muscular (DOMS).</p>
-            <p style="margin-bottom:12px"><strong>Classificação:</strong></p>
+            <p style="margin-bottom:12px">A nota de <strong>Recuperação</strong> junta seus batimentos cardíacos (HRV e batimento em repouso), horas e qualidade de sono, além do seu nível de cansaço e dor.</p>
+            <p style="margin-bottom:12px"><strong>O que significa cada faixa:</strong></p>
             <ul style="padding-left:20px;margin-bottom:12px">
-                <li><strong style="color:var(--green)">67% a 100%:</strong> Excelente recuperação autonômica.</li>
-                <li><strong style="color:var(--green-lime)">40% a 66%:</strong> Recuperação adequada / moderada.</li>
-                <li><strong style="color:var(--red)">0% a 39%:</strong> Fadiga acumulada. Priorize descanso.</li>
+                <li><strong style="color:var(--green)">67% a 100%:</strong> Muito bem descansado e pronto para treinar forte.</li>
+                <li><strong style="color:var(--green-lime)">40% a 66%:</strong> Recuperação média — prefira treino leve ou moderado.</li>
+                <li><strong style="color:var(--red)">0% a 39%:</strong> Cansaço acumulado — priorize descanso e sono.</li>
             </ul>
         `;
     } else if (type === 'exertion') {
-        title.textContent = 'Sobre o Esforço & Target Zone';
+        title.textContent = 'Sobre o Esforço & Zona Ideal';
         body.innerHTML = `
-            <p style="margin-bottom:12px">A <strong>Target Exertion Zone</strong> é calculada diariamente com base na sua capacidade de recuperação. Ela define a janela ideal de esforço (escala 0 a 10) para maximizar o ganho de condicionamento físico sem causar overtraining.</p>
-            <p style="margin-bottom:12px">Se mantiver o esforço dentro da faixa verde alvo, sua recuperação de amanhã será preservada com eficiência.</p>
+            <p style="margin-bottom:12px">A <strong>Zona Ideal de Esforço</strong> mostra o quanto você pode se esforçar hoje (de 0 a 10) de acordo com o quanto seu corpo descansou.</p>
+            <p style="margin-bottom:12px">Mantendo o esforço dentro dessa faixa recomendada, você evolui no treino sem atrapalhar sua recuperação para amanhã.</p>
         `;
     }
     openModal('helpModal');
@@ -664,20 +664,20 @@ function updateLiveEntryPreview() {
 
     if (elBadge && elRec) {
         if (prontidao >= 70 && dor <= 3) {
-            elBadge.textContent = '🟢 Alta Prontidão';
+            elBadge.textContent = '🟢 Alta Disposição';
             elBadge.style.background = 'rgba(52,199,89,0.2)';
             elBadge.style.color = '#34c759';
-            elRec.innerHTML = `<strong>Prontidão Excelente (${prontidao}%):</strong> Condições ideais para treinos de alta intensidade, progressão de carga neuromuscular ou estímulos específicos de limiar.`;
+            elRec.innerHTML = `<strong>Disposição Excelente (${prontidao}%):</strong> Ótimo momento para treinar forte, aumentar cargas ou buscar evolução.`;
         } else if (prontidao >= 45 && dor <= 5) {
-            elBadge.textContent = '🟡 Carga Moderada';
+            elBadge.textContent = '🟡 Ritmo Moderado';
             elBadge.style.background = 'rgba(255,204,0,0.2)';
             elBadge.style.color = '#ffcc00';
-            elRec.innerHTML = `<strong>Prontidão Moderada (${prontidao}%):</strong> Capacidade fisiológica estável para treinos submáximos ou de manutenção. Evite exaustão extrema.`;
+            elRec.innerHTML = `<strong>Disposição Moderada (${prontidao}%):</strong> Bom para manter a rotina com treino controlado, sem ir até a exaustão.`;
         } else {
-            elBadge.textContent = '🔴 Deload / Regenerativo';
+            elBadge.textContent = '🔴 Dia Leve / Descanso';
             elBadge.style.background = 'rgba(255,59,48,0.2)';
             elBadge.style.color = '#ff3b30';
-            elRec.innerHTML = `<strong>Fadiga ou Desconforto Detectados (${prontidao}% | Dor ${dor}/10):</strong> Recomendada regeneração ativa, mobilidade ou descanso para evitar lesões por sobreuso.`;
+            elRec.innerHTML = `<strong>Cansaço ou Dor Detectados (${prontidao}% | Dor ${dor}/10):</strong> Prefira caminhada leve, alongamento ou descanso para evitar lesões.`;
         }
     }
 }

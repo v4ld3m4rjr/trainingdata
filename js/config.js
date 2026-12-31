@@ -3,23 +3,23 @@
    =================================================================== */
 
 const VARS = {
-    TSS:         { label: 'TSS',          color: '#7c3aed', cat: 'carga' },
-    TRIMP:       { label: 'TRIMP',        color: '#9333ea', cat: 'carga' },
-    ATL:         { label: 'ATL (Aguda)',   color: '#06b6d4', cat: 'carga' },
-    CTL:         { label: 'CTL (Crônica)', color: '#10b981', cat: 'carga' },
-    TSB:         { label: 'TSB (Balanço)', color: '#f59e0b', cat: 'carga' },
-    Monotonia:   { label: 'Monotonia',     color: '#ef4444', cat: 'carga' },
-    PSE:         { label: 'PSE',           color: '#e879f9', cat: 'treino' },
-    HRV:         { label: 'HRV (ms)',      color: '#00e5ff', cat: 'autonomico' },
-    FCmedia:     { label: 'FC Média',      color: '#f43f5e', cat: 'treino' },
-    Prontidao:   { label: 'Prontidão',     color: '#22d3ee', cat: 'subj' },
-    Recuperacao: { label: 'Recuperação',   color: '#34d399', cat: 'subj' },
-    Hooper:      { label: 'Hooper Idx',    color: '#fb923c', cat: 'subj' },
-    TQR:         { label: 'TQR',           color: '#a78bfa', cat: 'subj' },
-    PRS:         { label: 'PRS',           color: '#2dd4bf', cat: 'subj' },
-    Dor:         { label: 'Dor',           color: '#f87171', cat: 'subj' },
-    SonoQ:       { label: 'Sono Qual.',    color: '#60a5fa', cat: 'subj' },
-    Motivacao:   { label: 'Motivação',     color: '#fbbf24', cat: 'subj' },
+    TSS:         { label: 'Estresse do Treino', color: '#7c3aed', cat: 'carga' },
+    TRIMP:       { label: 'Carga do Treino',    color: '#9333ea', cat: 'carga' },
+    ATL:         { label: 'Cansaço (7d)',       color: '#06b6d4', cat: 'carga' },
+    CTL:         { label: 'Condic. (42d)',      color: '#10b981', cat: 'carga' },
+    TSB:         { label: 'Saldo de Energia',   color: '#f59e0b', cat: 'carga' },
+    Monotonia:   { label: 'Repetição',          color: '#ef4444', cat: 'carga' },
+    PSE:         { label: 'Esforço (0-10)',     color: '#e879f9', cat: 'treino' },
+    HRV:         { label: 'HRV (ms)',           color: '#00e5ff', cat: 'autonomico' },
+    FCmedia:     { label: 'Batimento Médio',    color: '#f43f5e', cat: 'treino' },
+    Prontidao:   { label: 'Disposição',         color: '#22d3ee', cat: 'subj' },
+    Recuperacao: { label: 'Recuperação',        color: '#34d399', cat: 'subj' },
+    Hooper:      { label: 'Bem-estar',          color: '#fb923c', cat: 'subj' },
+    TQR:         { label: 'Recup. Total',       color: '#a78bfa', cat: 'subj' },
+    PRS:         { label: 'Sens. Recup.',       color: '#2dd4bf', cat: 'subj' },
+    Dor:         { label: 'Dor',                color: '#f87171', cat: 'subj' },
+    SonoQ:       { label: 'Qual. do Sono',      color: '#60a5fa', cat: 'subj' },
+    Motivacao:   { label: 'Motivação',          color: '#fbbf24', cat: 'subj' },
 };
 
 const DEFAULT_ACTIVE_VARS = ['TSS', 'ATL', 'CTL', 'TSB', 'HRV', 'Prontidao'];
@@ -63,83 +63,83 @@ const BODY_REGIONS = [
 const METHODOLOGY_VARS = [
     {
         sigla: 'PSR',
-        nome: 'Perceived Stress Recovery',
-        autores: 'Kellmann & Kallus (2001)',
-        bio: 'Escala psicofisiológica que quantifica a percepção subjetiva de restauração e estresse biopsicossocial do atleta.',
-        escala: '0 a 10 (ou Likert)',
-        interpretacao: 'Valores ≥ 7 indicam recuperação satisfatória para suportar novas cargas; valores ≤ 4 exigem moderação de volume/intensidade.'
+        nome: 'Sensação de Recuperação',
+        autores: 'Baseado em Kellmann & Kallus (2001)',
+        bio: 'É uma nota simples de 0 a 10 para o quanto você sente que seu corpo descansou antes do treino.',
+        escala: '0 (Esgotado) a 10 (Totalmente descansado)',
+        interpretacao: 'Notas de 7 a 10 mostram que você está bem para treinar normal; notas de 4 para baixo indicam que vale pegar mais leve.'
     },
     {
         sigla: 'PSE',
-        nome: 'Percepção Subjetiva de Esforço (Borg CR-10)',
-        autores: 'Gunnar Borg / Carl Foster (1998, 2001)',
-        bio: 'Instrumento validado internacionalmente para quantificar a intensidade interna do treino atlético.',
-        escala: '0 (Repouso) a 10 (Exaustão Máxima)',
-        interpretacao: 'Base para o cálculo da carga interna (Session-RPE). Multiplicada pela duração para obter o TRIMP / TSS.'
+        nome: 'Esforço do Treino (0 a 10)',
+        autores: 'Baseado em Borg / Carl Foster',
+        bio: 'É a nota que você dá logo após treinar, dizendo o quão pesado aquele treino foi para você.',
+        escala: '0 (Repouso) a 10 (Esforço máximo)',
+        interpretacao: 'Multiplicando essa nota pelos minutos do treino, calculamos o quanto você exigiu do corpo no dia.'
     },
     {
         sigla: 'TRIMP',
-        nome: 'Training Impulse (Impulso de Treinamento)',
-        autores: 'Eric Banister (1991)',
-        bio: 'Métrica quantitativa de carga diária: Produto direto da intensidade percebida (PSE) pela duração do estímulo em minutos.',
-        formula: 'TRIMP = PSE × Minutos de Treino',
-        interpretacao: 'Ex: 60 minutos com PSE 6 = 360 unidades arbitrárias (UA) de impulso biológico.'
+        nome: 'Carga do Treino',
+        autores: 'Modelo de Eric Banister',
+        bio: 'Mostra o tamanho total do treino do dia, juntando tempo e intensidade em um único número.',
+        formula: 'Carga = Esforço (0-10) × Minutos de Treino',
+        interpretacao: 'Exemplo: 60 minutos com esforço 6 gera 360 pontos de carga.'
     },
     {
         sigla: 'TSS',
-        nome: 'Training Stress Score (Pontuação de Estresse do Treino)',
-        autores: 'Dr. Andrew Coggan & Hunter Allen',
-        bio: 'Quantificação do estresse metabólico relativo imposto ao organismo por uma sessão de treino específica.',
-        formula: 'TSS = (PSE × 0.64 × Minutos) ou com fator de escala individual',
-        interpretacao: '0-150: Carga leve/recuperativa; 150-300: Carga moderada; 300-450: Carga alta; >450: Carga extenuante.'
+        nome: 'Estresse do Treino',
+        autores: 'Modelo de Andrew Coggan',
+        bio: 'Mede o desgaste físico que a sessão de treino deixou no seu corpo.',
+        formula: 'Estresse = Esforço × 0,64 × Minutos',
+        interpretacao: 'Até 150: treino leve; 150 a 300: moderado; 300 a 450: forte; acima de 450: treino muito pesado.'
     },
     {
         sigla: 'ATL',
-        nome: 'Acute Training Load (Carga Aguda de Treinamento)',
-        autores: 'Eric Banister & Andrew Coggan',
-        bio: 'Representa a fadiga fisiológica recente acumulada nos últimos 7 dias (constante de tempo τ = 7 dias).',
-        formula: 'Média móvel de 7 dias de TSS ou decaimento exponencial de 7 dias',
-        interpretacao: 'Indica a sobrecarga imediata sofrida pelos sistemas muscular, metabólico e autonômico.'
+        nome: 'Cansaço Recente (Últimos 7 dias)',
+        autores: 'Média dos últimos 7 dias',
+        bio: 'Mostra o cansaço acumulado dos treinos que você fez na última semana.',
+        formula: 'Média ponderada dos últimos 7 dias',
+        interpretacao: 'Se subir muito rápido de uma semana para outra, seu corpo precisa de um dia mais leve para não sobrecarregar.'
     },
     {
         sigla: 'CTL',
-        nome: 'Chronic Training Load (Carga Crônica / Fitness)',
-        autores: 'Eric Banister & Andrew Coggan',
-        bio: 'Representa a capacidade atlética de base e adaptação crônica construída nos últimos 28 a 42 dias.',
-        formula: 'Média móvel ou decaimento exponencial de 28 a 42 dias',
-        interpretacao: 'Quanto maior o CTL consolidado, maior a tolerância do atleta a estímulos intensos.'
+        nome: 'Condicionamento Físico (Últimos 42 dias)',
+        autores: 'Média das últimas 6 semanas',
+        bio: 'Representa o seu preparo físico construído com consistência ao longo do último mês e meio.',
+        formula: 'Média ponderada dos últimos 42 dias',
+        interpretacao: 'Quanto maior e mais constante esse número, melhor seu corpo aguenta treinos fortes.'
     },
     {
         sigla: 'TSB',
-        nome: 'Training Stress Balance (Balanço de Estresse / Frescor)',
-        autores: 'Andrew Coggan (PMC Model)',
-        bio: 'Diferença entre o condicionamento crônico e a fadiga aguda: TSB = CTL − ATL.',
-        formula: 'TSB = CTL − ATL',
-        interpretacao: 'TSB > 0: Estado de supercompensação / frescor ótimo para competições; TSB entre -10 e -25: Zona produtiva de treino; TSB < -30: Risco crítico de sobretreinamento.'
+        nome: 'Saldo de Energia',
+        autores: 'Condicionamento menos Cansaço',
+        bio: 'Mostra se você está mais descansado ou mais cansado no momento.',
+        formula: 'Saldo = Condicionamento − Cansaço Recente',
+        interpretacao: 'Acima de 0: corpo descansado e com energia alta; entre -10 e -25: zona normal de evolução; abaixo de -30: sinal de cansaço excessivo.'
     },
     {
         sigla: 'Monotonia',
-        nome: 'Monotonia de Treinamento',
-        autores: 'Carl Foster (1998)',
-        bio: 'Razão entre a carga média diária e a variabilidade (desvio padrão) da carga semanal.',
-        formula: 'Monotonia = Média(Carga Semanal) ÷ Desvio Padrão(Carga Semanal)',
-        interpretacao: 'Valores > 2.0 representam alta monotonia e estão associados a maior incidência de infecções das vias aéreas superiores, lesões e overtraining.'
+        nome: 'Repetição dos Treinos',
+        autores: 'Índice de Carl Foster',
+        bio: 'Mostra se os seus treinos da semana estão bem variados ou se todos os dias estão iguais.',
+        formula: 'Média da semana ÷ Variação da semana',
+        interpretacao: 'Acima de 2,0 significa que os treinos estão repetitivos demais, o que aumenta o risco de cansaço e lesões.'
     },
     {
         sigla: 'Strain',
-        nome: 'Tensão do Treinamento (Foster Strain)',
-        autores: 'Carl Foster (1998)',
-        bio: 'Produto da carga total semanal multiplicada pela monotonia semanal.',
-        formula: 'Strain = Carga Total Semanal × Monotonia',
-        interpretacao: 'Indica o impacto estressor combinado do volume somado à falta de variação entre dias fortes e dias leves.'
+        nome: 'Peso Total da Semana',
+        autores: 'Índice de Carl Foster',
+        bio: 'Combina o total de treino da semana com a falta de variação entre dias fortes e dias leves.',
+        formula: 'Carga Total da Semana × Repetição',
+        interpretacao: 'Ajuda a enxergar quando uma semana pesada sem dias de descanso está exigindo demais do corpo.'
     },
     {
         sigla: 'Prontidão',
-        nome: 'Nível de Prontidão Diária (Readiness Score)',
-        autores: 'Algoritmo Integrado da Planilha de Monitoramento',
-        bio: 'Sintetiza recuperação subjetiva (PSR), qualidade do sono, sensação ao acordar, dor corporal e carga do dia.',
-        formula: '(((PSR + Valor_Sono + (10 - PSE))/30) × 100) − (((Minutos × Dor)/1000) × 100)',
-        interpretacao: 'Score de 0 a 100% que orienta a prescrição da intensidade da sessão do dia.'
+        nome: 'Disposição para Treinar Hoje',
+        autores: 'Resumo Diário do App',
+        bio: 'Nota de 0 a 100% que junta seu sono, sensação de recuperação, dor no corpo e esforço.',
+        formula: 'Combinação de Recuperação, Sono, Esforço e Dor',
+        interpretacao: '70% a 100%: ótimo para treinar forte; 45% a 69%: treino moderado; abaixo de 45%: prefira descansar.'
     }
 ];
 
